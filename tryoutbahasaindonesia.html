@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryOut SAS Bahasa Indonesia Kelas IX - SMPIT Fitrah Hanniah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- html2pdf.js untuk ekspor laporan PDF yang rapi dan langsung unduh -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .passage-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border-left: 5px solid #d97706;
+        }
+        .cartoon-frame {
+            background: radial-gradient(circle at top, #ffffff 0%, #f1f5f9 100%);
+            border: 2px solid #e2e8f0;
+        }
+        /* Print & PDF styling */
+        @media print {
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== MODAL NOTIFIKASI KUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="flex items-center gap-3 mb-3">
+                <div id="modalIcon" class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl">!</div>
+                <h3 id="modalTitle" class="text-lg font-bold text-slate-800">Perhatian</h3>
+            </div>
+            <p id="modalMessage" class="text-slate-600 text-sm leading-relaxed mb-6"></p>
+            <div id="modalActions" class="flex justify-end gap-3">
+                <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">Mengerti</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HALAMAN 1: LOGIN / IDENTITAS SISWA ==================== -->
+    <section id="loginScreen" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900">
+        <div class="max-w-xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-white/20">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wider uppercase mb-3">
+                    <span>Simulasi Ujian Digital • SMPIT Fitrah Hanniah</span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">TryOut SAS Bahasa Indonesia</h1>
+                <p class="text-emerald-100 text-sm sm:text-base mt-1">Kelas IX • Tahun Ajaran 2026 - 2027</p>
+                
+                <!-- Ilustrasi Kartun Header -->
+                <div class="mt-4 flex justify-center">
+                    <svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="60" cy="60" r="54" fill="#ECFDF5" fill-opacity="0.2"/>
+                        <!-- Buku -->
+                        <rect x="28" y="48" width="64" height="44" rx="6" fill="#FBBF24"/>
+                        <rect x="32" y="44" width="56" height="42" rx="4" fill="#FFFFFF"/>
+                        <path d="M60 44V86" stroke="#CBD5E1" stroke-width="2"/>
+                        <line x1="38" y1="54" x2="54" y2="54" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="38" y1="62" x2="52" y2="62" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="38" y1="70" x2="54" y2="70" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="66" y1="54" x2="82" y2="54" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="66" y1="62" x2="80" y2="62" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Pensil Kartun -->
+                        <g transform="rotate(-25 84 36)">
+                            <rect x="78" y="18" width="12" height="36" rx="2" fill="#F97316"/>
+                            <polygon points="78,54 90,54 84,65" fill="#FDE68A"/>
+                            <polygon points="82,61 86,61 84,65" fill="#1E293B"/>
+                            <rect x="78" y="14" width="12" height="5" rx="1" fill="#F43F5E"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Form Identitas -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80 text-xs sm:text-sm text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Informasi Paket Soal TryOut (Total 55 Soal):
+                    </p>
+                    <ul class="list-disc list-inside space-y-1 pl-1">
+                        <li><strong>Bagian I (No. 1 – 40):</strong> Pilihan Ganda (Teks Deskripsi, Makna Denotatif/Konotatif, Teks Prosedur, Cerpen, & Puisi Modern).</li>
+                        <li><strong>Bagian II (No. 41 – 48):</strong> Benar / Salah (Analisis Pemahaman Teks & Kaidah Kebahasaan).</li>
+                        <li><strong>Bagian III (No. 49 – 55):</strong> Uraian / Essay Analitis (Evaluasi Diri & Kunci Pembahasan).</li>
+                    </ul>
+                </div>
+
+                <form id="startForm" class="space-y-5" onsubmit="handleStartQuiz(event)">
+                    <div>
+                        <label for="studentName" class="block text-sm font-bold text-slate-700 mb-2">Nama Lengkap Siswa <span class="text-rose-500">*</span></label>
+                        <input type="text" id="studentName" required placeholder="Contoh: Ahmad Fauzan Al-Farisi"
+                            class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none transition text-slate-800 font-medium">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Pilih Kelas <span class="text-rose-500">*</span></label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="studentClass" value="IX Rufaidah" class="peer sr-only" required>
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 hover:bg-slate-50 transition">
+                                    IX Rufaidah
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="studentClass" value="IX Zainab" class="peer sr-only" required>
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 hover:bg-slate-50 transition">
+                                    IX Zainab
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="studentClass" value="IX Tirmidzi" class="peer sr-only" required>
+                                <div class="p-3.5 rounded-xl border-2 border-slate-200 text-center font-bold text-slate-600 peer-checked:border-emerald-600 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 hover:bg-slate-50 transition">
+                                    IX Tirmidzi
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-emerald-600/30 transition flex items-center justify-center gap-2">
+                        <span>Mulai Mengerjakan TryOut</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: AREA PENGERJAAN KUIS ==================== -->
+    <section id="quizScreen" class="hidden flex-1 flex flex-col">
+        <!-- Sticky Top Navbar -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm">
+                        IX
+                    </div>
+                    <div>
+                        <h2 id="displayStudentName" class="font-bold text-slate-800 text-sm sm:text-base leading-tight">Nama Siswa</h2>
+                        <span id="displayStudentClass" class="inline-block text-xs font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Kelas</span>
+                    </div>
+                </div>
+
+                <!-- Progress & Timer -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="hidden sm:block text-right">
+                        <div class="text-xs text-slate-500 font-medium">Terjawab</div>
+                        <div class="text-sm font-extrabold text-slate-800"><span id="answeredCount">0</span> / 55 Soal</div>
+                    </div>
+                    <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm">
+                        <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span id="timerDisplay">90:00</span>
+                    </div>
+                    <button onclick="confirmSubmitQuiz()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                        Selesai & Nilai
+                    </button>
+                </div>
+            </div>
+            <!-- Progress bar tipis -->
+            <div class="w-full h-1.5 bg-slate-100">
+                <div id="topProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Kolom Kiri/Utama: Tampilan Soal (8 Kolom) -->
+            <div class="lg:col-span-8 space-y-5">
+                <!-- Header Jenis Soal & Nomor -->
+                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span id="qNumberBadge" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm">Soal 1</span>
+                        <span id="qTypeBadge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200">Pilihan Ganda</span>
+                    </div>
+                    <span id="qTopicBadge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg">Materi: Teks Deskripsi</span>
+                </div>
+
+                <!-- Card Konten Bacaan + Ilustrasi Kartun + Pertanyaan -->
+                <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200/80 space-y-6">
+                    
+                    <!-- Wadah Teks Bacaan Lengkap (jika ada) -->
+                    <div id="passageContainer" class="hidden passage-box rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-amber-900 font-extrabold text-sm uppercase tracking-wide">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            <span id="passageTitle">Judul Bacaan</span>
+                        </div>
+                        <div id="passageBody" class="text-slate-800 text-sm sm:text-base leading-relaxed whitespace-pre-line font-normal"></div>
+                    </div>
+
+                    <!-- Wadah Gambar Kartun Edukatif (jika soal bergambar) -->
+                    <div id="illustrationContainer" class="hidden cartoon-frame rounded-2xl p-4 flex flex-col items-center justify-center">
+                        <div id="illustrationSvg" class="w-full max-w-md flex justify-center"></div>
+                        <p id="illustrationCaption" class="mt-2 text-xs font-semibold text-slate-500 text-center italic"></p>
+                    </div>
+
+                    <!-- Teks Pertanyaan -->
+                    <div id="questionText" class="text-slate-900 font-bold text-base sm:text-lg leading-relaxed whitespace-pre-line"></div>
+
+                    <!-- Wadah Opsi Jawaban (Dinamis sesuai PG / Benar-Salah / Essay) -->
+                    <div id="answerArea" class="space-y-3 pt-1"></div>
+                </div>
+
+                <!-- Navigasi Sebelumnya / Ragu-ragu / Selanjutnya -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <button id="prevBtn" onclick="navigateQuestion(-1)" class="px-5 py-3 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm shadow-sm transition flex items-center gap-2 disabled:opacity-40">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="flagBtn" onclick="toggleFlag()" class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z"/></svg>
+                        <span id="flagBtnText">Tandai Ragu</span>
+                    </button>
+
+                    <button id="nextBtn" onclick="navigateQuestion(1)" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                        <span>Selanjutnya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Navigasi Nomor Soal (4 Kolom) -->
+            <aside class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 lg:sticky lg:top-24">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-extrabold text-slate-800 text-sm">Navigasi Nomor Soal</h3>
+                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg"><span id="answeredCountSide">0</span>/55</span>
+                </div>
+
+                <!-- Legenda -->
+                <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold text-slate-600 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Dijawab</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong</div>
+                </div>
+
+                <!-- Grid Nomor 1 - 55 -->
+                <div class="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">I. Pilihan Ganda (1 - 40)</p>
+                        <div id="navGridPG" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">II. Benar / Salah (41 - 48)</p>
+                        <div id="navGridBS" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">III. Essay / Uraian (49 - 55)</p>
+                        <div id="navGridEssay" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2"></div>
+                    </div>
+                </div>
+
+                <button onclick="confirmSubmitQuiz()" class="mt-5 w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                    Kumpulkan & Lihat Laporan PDF
+                </button>
+            </aside>
+        </main>
+    </section>
+
+    <!-- ==================== HALAMAN 3: HASIL & LAPORAN PDF ==================== -->
+    <section id="resultScreen" class="hidden flex-1 py-8 px-4 bg-slate-100">
+        <div class="max-w-4xl mx-auto space-y-6">
+            
+            <!-- Action Bar Atas (Tidak ikut tercetak di PDF) -->
+            <div class="no-print bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>TryOut Selesai! Laporan siap diunduh.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="downloadPdfBtn" onclick="downloadResultPDF()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-md shadow-rose-600/20 transition flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span>Download Laporan PDF</span>
+                    </button>
+                    <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                        Ulangi TryOut
+                    </button>
+                </div>
+            </div>
+
+            <!-- KONTEN YANG AKAN DIEKSPOR KE PDF -->
+            <div id="pdfReportArea" class="bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 space-y-8">
+                
+                <!-- Kop Surat Laporan Resmi -->
+                <div class="border-b-4 border-double border-slate-800 pb-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                    <div>
+                        <p class="text-xs font-extrabold tracking-widest text-emerald-700 uppercase">SMP ISLAM TERPADU FITRAH HANNIAH</p>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">LAPORAN HASIL TRYOUT ASAS GANJIL</h1>
+                        <p class="text-sm text-slate-600 font-medium">Mata Pelajaran: Bahasa Indonesia • Kelas IX • Tahun Ajaran 2026/2027</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-xl bg-slate-900 text-white text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-slate-300">Nilai Akhir</div>
+                        <div id="finalScoreBig" class="text-3xl font-extrabold text-emerald-400">0</div>
+                    </div>
+                </div>
+
+                <!-- Identitas Peserta & Statistik Skor -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-slate-500">Nama Peserta:</span> <strong id="repName" class="text-slate-900">-</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Kelas:</span> <strong id="repClass" class="text-emerald-700">-</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Waktu Pengerjaan:</span> <strong id="repTime" class="text-slate-900">-</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Predikat Capaian:</span> <strong id="repPredicate" class="text-slate-900">-</strong></div>
+                    </div>
+
+                    <div class="bg-emerald-50/60 rounded-2xl p-4 border border-emerald-200 grid grid-cols-3 gap-2 text-center items-center">
+                        <div class="p-2 bg-white rounded-xl border border-emerald-100">
+                            <div class="text-[11px] font-bold text-slate-500">Pilihan Ganda</div>
+                            <div id="repPgScore" class="text-lg font-extrabold text-slate-800 mt-0.5">0/40</div>
+                            <div class="text-[10px] text-emerald-600 font-semibold">Bobot 60%</div>
+                        </div>
+                        <div class="p-2 bg-white rounded-xl border border-emerald-100">
+                            <div class="text-[11px] font-bold text-slate-500">Benar / Salah</div>
+                            <div id="repBsScore" class="text-lg font-extrabold text-slate-800 mt-0.5">0/8</div>
+                            <div class="text-[10px] text-emerald-600 font-semibold">Bobot 15%</div>
+                        </div>
+                        <div class="p-2 bg-white rounded-xl border border-emerald-100">
+                            <div class="text-[11px] font-bold text-slate-500">Essay Analitis</div>
+                            <div id="repEssayScore" class="text-lg font-extrabold text-slate-800 mt-0.5">0/7</div>
+                            <div class="text-[10px] text-emerald-600 font-semibold">Bobot 25%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rincian Evaluasi Per Nomor Soal -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-2">Rekapitulasi Jawaban & Kunci Pembahasan (55 Soal)</h3>
+                    <div id="reviewContainer" class="space-y-3"></div>
+                </div>
+
+                <!-- Footer Tanda Tangan PDF -->
+                <div class="pt-6 border-t border-slate-200 flex justify-between items-end text-xs text-slate-500">
+                    <div>
+                        <p>Dicetak otomatis melalui Sistem TryOut Digital Bahasa Indonesia IX.</p>
+                        <p id="printTimestamp"></p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-700">Guru Mata Pelajaran Bahasa Indonesia</p>
+                        <div class="h-12"></div>
+                        <p class="font-semibold text-slate-800">SMPIT Fitrah Hanniah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ==================== BANK ILUSTRASI KARTUN SVG EDUKATIF ====================
+        const CARTOONS = {
+            jakartaFair: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-slate-900" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Langit Malam & Kembang Api -->
+                    <circle cx="80" cy="45" r="24" stroke="#FBBF24" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+                    <circle cx="80" cy="45" r="12" stroke="#F43F5E" stroke-width="2" stroke-dasharray="2 3" fill="none"/>
+                    <circle cx="310" cy="40" r="28" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 4" fill="none"/>
+                    <circle cx="310" cy="40" r="14" stroke="#A855F7" stroke-width="2" stroke-dasharray="2 3" fill="none"/>
+                    <!-- Panggung Utama JFK -->
+                    <path d="M110 155 L130 95 L270 95 L290 155 Z" fill="#1E293B" stroke="#F59E0B" stroke-width="3"/>
+                    <rect x="145" y="75" width="110" height="24" rx="6" fill="#DC2626"/>
+                    <text x="200" y="91" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="bold" font-family="sans-serif">JAKARTA FAIR 498</text>
+                    <!-- Stan Warna-warni -->
+                    <rect x="30" y="120" width="65" height="45" rx="4" fill="#10B981"/>
+                    <path d="M25 120 L62 102 L100 120 Z" fill="#FBBF24"/>
+                    <rect x="305" y="120" width="65" height="45" rx="4" fill="#3B82F6"/>
+                    <path d="M300 120 L337 102 L375 120 Z" fill="#F43F5E"/>
+                    <!-- Pengunjung Kartun -->
+                    <circle cx="160" cy="145" r="7" fill="#FDE68A"/><rect x="154" y="153" width="12" height="18" rx="4" fill="#60A5FA"/>
+                    <circle cx="185" cy="147" r="6" fill="#FDE68A"/><rect x="180" y="154" width="10" height="17" rx="4" fill="#F472B6"/>
+                    <circle cx="215" cy="145" r="7" fill="#FDE68A"/><rect x="209" y="153" width="12" height="18" rx="4" fill="#34D399"/>
+                    <rect x="0" y="170" width="400" height="30" fill="#0F172A"/>
+                </svg>`,
+            masjidDemak: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-amber-50" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Matahari Pagi -->
+                    <circle cx="330" cy="45" r="24" fill="#FDE047"/>
+                    <!-- Atap Tumpang Tiga Masjid Agung Demak -->
+                    <polygon points="200,25 150,58 250,58" fill="#92400E"/>
+                    <polygon points="200,48 125,85 275,85" fill="#B45309"/>
+                    <polygon points="200,75 95,115 305,115" fill="#D97706"/>
+                    <!-- Badan Masjid & Tiang Saka Tatal -->
+                    <rect x="115" y="115" width="170" height="55" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+                    <rect x="140" y="115" width="10" height="55" fill="#78350F"/>
+                    <rect x="195" y="115" width="10" height="55" fill="#78350F"/>
+                    <rect x="250" y="115" width="10" height="55" fill="#78350F"/>
+                    <!-- Lantai Marmer -->
+                    <rect x="40" y="170" width="320" height="16" rx="4" fill="#CBD5E1"/>
+                    <text x="200" y="195" text-anchor="middle" fill="#78350F" font-size="10" font-weight="bold">Atap Tumpang Tiga: Islam, Iman, dan Ihsan</text>
+                </svg>`,
+            waeRebo: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-sky-100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Pegunungan & Kabut -->
+                    <polygon points="0,160 110,45 230,160" fill="#6EE7B7"/>
+                    <polygon points="150,160 280,35 400,160" fill="#34D399"/>
+                    <!-- Rumah Adat Kerucut Mbaru Niang -->
+                    <polygon points="130,65 85,160 175,160" fill="#292524"/>
+                    <polygon points="265,60 215,160 315,160" fill="#1C1917"/>
+                    <rect x="122" y="135" width="16" height="25" fill="#F59E0B"/>
+                    <rect x="257" y="135" width="16" height="25" fill="#F59E0B"/>
+                    <!-- Compang (Altar Batu) -->
+                    <ellipse cx="200" cy="165" rx="26" ry="8" fill="#78716C"/>
+                    <!-- Kabut Putih -->
+                    <ellipse cx="90" cy="85" rx="55" ry="12" fill="#FFFFFF" fill-opacity="0.75"/>
+                    <ellipse cx="310" cy="75" rx="60" ry="12" fill="#FFFFFF" fill-opacity="0.75"/>
+                </svg>`,
+            batikCanting: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-orange-50" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Kain Mori di Gawangan -->
+                    <rect x="85" y="35" width="230" height="130" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="3"/>
+                    <!-- Pola Sulur Batik -->
+                    <path d="M115 100 Q150 55 200 100 T285 100" stroke="#92400E" stroke-width="3" fill="none"/>
+                    <circle cx="150" cy="85" r="12" stroke="#B45309" stroke-width="2.5" fill="#FDE68A"/>
+                    <circle cx="245" cy="112" r="12" stroke="#B45309" stroke-width="2.5" fill="#FDE68A"/>
+                    <!-- Canting Tulis Kartun -->
+                    <g transform="rotate(-20 230 75)">
+                        <rect x="235" y="65" width="65" height="10" rx="5" fill="#78350F"/>
+                        <ellipse cx="225" cy="70" rx="14" ry="10" fill="#F59E0B"/>
+                        <path d="M211 72 L198 78" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="196" cy="83" r="3" fill="#92400E"/>
+                    </g>
+                </svg>`,
+            ukirJepara: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-amber-100/60" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Papan Kayu Jati -->
+                    <rect x="70" y="45" width="260" height="110" rx="10" fill="#92400E" stroke="#451A03" stroke-width="3"/>
+                    <!-- Ukiran Bunga Teratai -->
+                    <path d="M200 65 C185 90, 185 115, 200 135 C215 115, 215 90, 200 65 Z" fill="#FBBF24"/>
+                    <path d="M200 80 C165 85, 155 115, 185 130" stroke="#FDE68A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M200 80 C235 85, 245 115, 215 130" stroke="#FDE68A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <!-- Pahat Besi Tua -->
+                    <rect x="275" y="25" width="14" height="45" rx="3" fill="#D97706" transform="rotate(30 282 47)"/>
+                    <polygon points="262,68 272,74 256,92" fill="#94A3B8"/>
+                </svg>`,
+            sajadahPanjang: `
+                <svg viewBox="0 0 400 200" class="w-full h-44 rounded-xl bg-indigo-950" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Bulan & Bintang -->
+                    <circle cx="320" cy="42" r="16" fill="#FEF08A"/>
+                    <circle cx="327" cy="38" r="14" fill="#1E1B4B"/>
+                    <!-- Sajadah Panjang Terbentang Perspektif -->
+                    <polygon points="150,55 250,55 310,180 90,180" fill="#059669" stroke="#FBBF24" stroke-width="3"/>
+                    <polygon points="165,70 235,70 280,165 120,165" fill="none" stroke="#FDE68A" stroke-width="2" stroke-dasharray="5 3"/>
+                    <!-- Kubah Mihrab pada Sajadah -->
+                    <path d="M175 110 Q200 75 225 110" stroke="#FEF08A" stroke-width="3" fill="none"/>
+                </svg>`
+        };
+
+        // ==================== BANK TEKS BACAAN LENGKAP (SESUAI PDF) ====================
+        const PASSAGES = {
+            JFK: {
+                title: "Teks Bacaan: Jakarta Fair Kemayoran, Kebanggaanku",
+                body: `Jakarta Fair Kemayoran merupakan acara tahunan yang diselenggarakan untuk merayakan hari ulang tahun kota Jakarta yang jatuh pada tanggal 22 Juni. Pada hari itu, aku pergi ke Jakarta Fair Kemayoran (JFK) bersama keluarga. Suasana di sana sangat meriah. Sejauh mata memandang, ribuan orang tumpah ruah memenuhi setiap sudut area JFK yang luasnya mencapai 10 hektare. Di sepanjang jalan, kulihat stan-stan penuh warna yang menjual berbagai produk. Ada pakaian, makanan khas, gadget, sampai mainan anak-anak. Aku sempat membeli gantungan kunci bertuliskan Jakarta 498 Tahun.\n\nMomen paling mengesankan saat berkunjung ke JFK adalah saat malam mulai tiba. Ada pesta kembang api yang menghiasi langit Kemayoran. Lampu-lampu panggung menyala terang dengan gema musik dari band lokal. Aku merasa begitu bangga menjadi bagian dari kota ini. Jakarta terasa begitu hidup dan penuh semangat.\n\nKunjungan ke JFK ini membuatku menyadari satu hal bahwa acara seperti ini bukan hanya tentang belanja atau hiburan. Ini tentang kebersamaan, kebanggaan pada budaya sendiri, dan kekompakan memberi dukungan terhadap produk lokal. Aku melihat betapa beragamnya budaya yang ditampilkan. Semua itu bisa menyatu dengan harmonis.\n\nAku mulai belajar untuk lebih mencintai kota tempat tinggalku. Dimulai dari motivasi lebih aktif menjaga lingkungan, menghargai sesama, dan mendukung usaha kecil yang ada di sekitar. Bagi sebagian besar orang, JFK mungkin hanya sebuah festival tahunan. Namun, bagiku, JFK menyimpan semangat besar tentang persatuan, kerja sama, dan harapan untuk masa depan yang lebih baik.`
+            },
+            TEKS1: {
+                title: "TEKS 1: Deskripsi Kemegahan dan Suasana Spiritual Masjid Agung Demak",
+                body: `Masjid Agung Demak berdiri kokoh di pusat Kota Demak dengan atap tumpang tiga yang melambangkan tingkatan akidah: Islam, Iman, dan Ihsan. Sinar matahari pagi yang menembus celah-celah ukiran kayu jati pada tiang Saka Tatal memancarkan pendar keemasan di atas lantai marmer yang dingin. Di dalam ruang utama, kesunyian mendalam membalut setiap sudut; gesekan lembut jubah para peziarah dan detak halus jam dinding antik justru memperkuat keheningan sakral. Aroma minyak gaharu yang menguar tipis berpadu dengan hembusan angin pantai utara, menghadirkan atmosfer nostalgia peradaban Islam Nusantara abad ke-15 yang agung sekaligus menyentuh sanubari.`
+            },
+            TEKS2: {
+                title: "TEKS 2: Deskripsi Kebudayaan: Istana Siak Sri Indrapura, Riau",
+                body: `Istana Siak Sri Indrapura atau Istana Asserayah Al-Hasyimiyah berdiri megah di tepian Sungai Siak dengan arsitektur corak Melayu, Arab, dan Eropa. Dinding luar berlapis warna keemasan memantulkan pendar hangat mentari sore di atas air sungai yang tenang. Di dalam ruang balairung utama, cermin-cermin antik berbingkai ukiran kayu jati berlapis emas menangkap pendar lampu gantung kristal membawa peziarah pada atmosfer kejayaan Kesultanan Siak abad ke-19. Keheningan ruangan dipadu dengan harum aroma kayu cendana dan gesekan lembut telapak kaki peziarah menghadirkan nuansa kewibawaan sejarah yang sublim dan membawa ketenangan batin.`
+            },
+            TEKS3: {
+                title: "TEKS 3: Deskripsi Tradisi Sekaten dan Grebeg Maulud di Keraton Yogyakarta",
+                body: `Di alun-alun utara Keraton Yogyakarta, alun nada Gamelan Kyai Kanjeng Kiai Guntur Madu berkumandang magis, membelah riuh rendah ribuan lautan manusia. Udara malam penuh dengan asap kemenyan yang membumbung tipis dan aroma harum bunga mawar yang ditaburkan di atas nampan tembaga. Saat Gunungan Raksasa hasil bumi dikeluarkan dari dinding baluwarti, sorak-sorai massa berubah menjadi dorongan kolektif yang dipenuhi antusiasme magis. Wajah-wajah legam para petani dan warga kota tampak berbinar, memancarkan pengharapan penuh keyakinan akan berkah yang diyakini tertanam dalam setiap bulir padi dan buah-buahan penyusun gunungan tersebut.`
+            },
+            TEKS4: {
+                title: "TEKS 4: Deskripsi Sejarah: Kompleks Candi Muara Takus, Kampar",
+                body: `Di tengah rimbunnya vegetasi hijau Kampar, Stupa Tua Candi Muara Takus menjulang anggun berbahan batu bata merah kuno dan batu pasir. Mentari pagi yang menembus kabut tipis menyinari relief batu, memancarkan rona merah bata yang hangat di antara keheningan hutan pesisir. Gesekan daun-daun tua yang gugur ditiup angin sepoi-sepoi dan gemericik halus aliran Sungai Kampar Kanan memperkuat kesan sakral peradaban bahari abad ke-11. Setiap susunan batu bata tanpa perekat semen modern ini menjadi saksi keteguhan spiritual leluhur dalam merawat keharmonisan alam.`
+            },
+            TEKS5: {
+                title: "TEKS 5: Deskripsi Perkampungan Tradisional Wae Rebo, Flores",
+                body: `Desa Wae Rebo terasing di balik kabut tebal Pegunungan Manggarai. Tujuh rumah adat Mbaru Niang berbentuk kerucut megah berdiri mengelilingi compang-batu altar sakral pusat ritual. Dinding anyaman bambu dan atap ijuk hitam pekat menyerap sinar mentari pagi, memancarkan kehangatan alami di tengah himpitan dingin pegunungan. Setiap lekuk struktur kayu tanpa paku ini bukan sekadar arsitektur, melainkan perwujudan penghormatan mendalam warga terhadap leluhur dan alam ciptaan Sang Pencipta.`
+            },
+            TEKS6: {
+                title: "TEKS 6: Deskripsi Peradaban: Masjid Raya Baiturrahman, Banda Aceh",
+                body: `Kubah-kubah hitam Masjid Raya Baiturrahman berdiri kontras nan megah di bawah hamparan langit biru Banda Aceh. Lembaran marmer putih Spanyol di pelataran masjid memantulkan cahaya mentari, menghadirkan rasa sejuk di bawah telapak kaki para jamaah. Di area kolam rencong, gemericik air berpadu dengan lantunan ayat Al-Qur'an dari menara utama, menciptakan atmosfer kedamaian spiritual yang dalam. Masjid ini bukan sekadar bangunan peribadatan, melainkan simbol ketahanan jiwa dan benteng keimanan rakyat Aceh yang tak pernah padam dilintasi zaman.`
+            },
+            TEKS7: {
+                title: "TEKS 7: Prosedur Konservasi Manuskrip Keagamaan Kuno Kertas Daluwang",
+                body: `1. Bersihkan permukaan kertas daluwang dari debu dan kotoran mikro menggunakan kuas bulu halus secara perlahan searah serat kertas.\n2. Lakukan pengujian tingkat keasaman (pH) kertas menggunakan pH meter kontak untuk menentukan tingkat kerusakan kimiawi.\n3. Lakukan proses deasidifikasi dengan menyemprotkan larutan kalsium hidroksida encer guna menetralkan asam penyebab pelapukan.\n4. Keringkan lembaran naskah di atas kertas serap (blotting paper) pada suhu ruang tanpa terpapar sinar matahari langsung.\n5. Lapisi bagian kertas yang retak atau berlubang menggunakan kertas jepang (Japanese tissue) dan perekat metil selulosa murni.\n6. Simpan manuskrip yang telah direstorasi dalam kotak bebas asam (acid-free box) dengan kelembapan terukur 50-55%.`
+            },
+            TEKS8: {
+                title: "TEKS 8: Prosedur Teknis: Digitalisasi Manuskrip Kuno Keraton",
+                body: `1. Bersihkan permukaan lembaran manuskrip kuno dari debu menggunakan kuas bulu halus secara perlahan searah serat naskah.\n2. Ukur tingkat keasaman (pH) dan kelembapan kertas menggunakan alat pengukur digital non-kontak.\n3. Ratakan bagian sudut kertas yang terlipat menggunakan pemflat digital bersuhu rendah (maksimal 40°C).\n4. Letakkan manuskrip di atas meja pemindai overhead berresolusi tinggi (min 600 DPI) tanpa menekan jilidan buku.\n5. Simpan berkas citra digital dalam format TIFF master uncompressed dan JPG untuk akses publik.\n6. Masukkan fisik manuskrip ke dalam kotak penyimpanan bebas asam (acid-free folder) ber-AC konstan 20°C.`
+            },
+            TEKS9: {
+                title: "TEKS 9: Prosedur Pembuatan Kerajinan Batik Tulis Tradisional Batik Canting",
+                body: `1. Buatlah draf pola hias ragam batik pada permukaan kain mori sutra menggunakan pensil 2B (proses molani).\n2. Panaskan lilin malam dalam wajan tembaga di atas kompor kecil hingga mencapai suhu cair konstan (sekitar 70-80°C).\n3. Torehkan lilin malam cair mengikuti garis pola menggunakan canting tulis secara teliti (proses nglowong).\n4. Tutuplah bagian kain yang diharapkan tetap berwarna putih dengan celupan malam tembok yang lebih tebal (proses nembok).\n5. Celupkan kain ke dalam bejana berisi larutan zat warna alam indigofera sebanyak 3-5 kali pencelupan hingga warna meresap merata.\n6. Rebus kain dalam air mendidih yang dicampur soda abu untuk melarutkan seluruh lapisan lilin malam dari kain (proses pelorotan/nglorot).\n7. Bilas kain batik dengan air bersih yang mengalir, lalu angin-anginkan di tempat teduh.`
+            },
+            TEKS10: {
+                title: "TEKS 10: Prosedur Budaya: Preservasi Kain Songket Tradisional Palembang",
+                body: `1. Bentangkan kain songket di atas meja datar berlapis kain katun putih bersih.\n2. Bersihkan sisa debu pada ragam hias benang emas menggunakan sikat lembut berbulu alami.\n3. Angin-anginkan kain songket di ruangan ber-AC selama 2-3 jam untuk mengurangi kelembapan benang.\n4. Gulung kain songket menggunakan tabung karton bebas asam yang dilapisi kertas bebas acid-free.\n5. Bungkus gulungan songket dengan kain mori putih halus untuk melindungi dari paparan debu dan serangga.\n6. Simpan gulungan songket dalam posisi horizontal di lemari kayu berbau netral dengan kapur barus terbungkus terpisah.`
+            },
+            TEKS11: {
+                title: "TEKS 11: Kutipan Cerpen 'Lilin Kecil di Surau Lapuk' karya Ahmad Unang",
+                body: `Makatita menatap celah-celah papan surau tua itu dengan mata cekung yang redup. Di luar, suara deru mesin ekskavator proyek pembangunan kawasan komersial menggertak dinding kayu jati yang mulai dimakan rayap. Kiai Syakir duduk bersila di sampingnya, memegang tasbih kayu cendana yang licin oleh waktu.\n\n'Apakah kita harus menyerahkan tanah surau peninggalan leluhur ini, Kiai? Mereka menawarkan ratusan lembar uang kertas untuk mengganti kenangan dan doa-doa yang tertanam di sini,' bisik Makatita dengan suara bergetar.\n\nKiai Syakir tersenyum tipis, matanya menatap nyala lilin kecil yang bergoyang tertiup angin malam. 'Makatita, tanah ini mungkin bisa mereka beli dengan angka-angka. Tapi nyala cahaya di dalam surau ini, ketenangan saat kita bersujud pada sepertiga malam, tak pernah punya label harga. Bangunan bisa roboh, tetapi nilai keteguhan iman yang kita tanam tak boleh ikut runtuh bersama tanah ini.'`
+            },
+            TEKS12: {
+                title: "TEKS 12: Kutipan Cerpen 'Pelita di Pesisir Siak' karya H. Rahmat",
+                body: `Tengku Mansur menatap tiang-tiang kayu balam rumah panggungnya yang mulai melengkung dimakan usia. Di luar, suara klakson kendaraan komersial dari jalan baru membelah ketenangan desa pesisir. Di hadapannya, seorang pemuda berjas rapi meletakkan dokumen perjanjian di atas meja kayu jati.\n\n'Tengku, kawasan ini akan disulap menjadi pusat pergudangan modern. Nilai ganti rugi tanah ini cukup untuk membeli dua unit rumah di pusat kota,' ujar pemuda itu persuasif.\n\nTengku Mansur mengambil cangkir kopi dinginnya, menatap ukiran kelopak teratai di ambang jendela. 'Anak muda, rumah panggung ini didirikan oleh kakekku dengan doa dan tetesan keringat. Di tiang-tiang inilah kenangan, nilai kehormatan, dan identitas keluarga kami bertaut. Rumah ini mungkin tua, tapi kehormatan kami tidak untuk diperjualbelikan di atas lembaran kertas.'`
+            },
+            TEKS13: {
+                title: "TEKS 13: Kutipan Cerpen 'Pahat Jiwa Mbah Joyo' karya R. Hartono",
+                body: `Mbah Joyo memegang pahat besi tua yang ukurannya tinggal separuh. Di hadapannya, selembar papan jati sisa bangunan kuno siap diukir. Tangan rentanya yang dipenuhi urat-urat menonjol menorehkan garis demi garis dengan kepresisian ajaib. Tidak ada gambar pemandu di atas papan itu; Mbah Joyo melukiskan motif sulur bunga teratai langsung dari memori jiwanya.\n\n'Kenapa Mbah tidak menggunakan mesin ukir laser seperti pabrik di kota? Hasilnya pasti lebih cepat dan banyak,' tanya Rangga, cucunya yang baru lulus sarjana teknik.\n\nMbah Joyo menghentikan ketukan pemukul kayu sejenak. Ia menatap Rangga hangat. 'Mesin itu punya kecepatan, Le. Tapi mesin tak punya hati. Ukiran ini bernapas karena di setiap ketukan pahat Mbah, ada selawat yang Mbah sisipkan. Seni ukir ini adalah cara Mbah berkomunikasi dengan Gusti Allah.'`
+            },
+            TEKS14: {
+                title: "TEKS 14: Kutipan Cerpen 'Pahat Kelana Syekh Nuruddin' karya M. Fadhil",
+                body: `Syekh Nuruddin memutar bilah pahatnya pada sepotong kayu jati tua di serambi pesantren. Di sampingnya, Ihsan, santri muda dari pesisir, mengamati setiap gerakan tangan gurunya dengan takjub. Tidak ada sketsa yang terlukis di atas kayu itu, namun ukiran huruf kaligrafi bernuansa sulur nampak mekar dengan begitu presisi.\n\n'Syekh, mengapa engkau tidak memakai cetakan kayu buatan pabrik di kota? Bukankah itu jauh lebih cepat?' tanya Ihsan penasaran.\n\nSyekh Nuruddin menyapu serbuk kayu di pangkuannya, lalu tersenyum lembut. 'Ihsan, cetakan mesin hanya memindahkan bentuk fisik tanpa menghadirkan rasa. Ukiran ini hidup karena di setiap hembusan napas dan ketukan pahat, ada dzikir yang mengalir. Seni ini adalah perpaduan ketelitian jemari dan keikhlasan jiwa.'`
+            },
+            TEKS15: {
+                title: "TEKS 15: Kutipan Puisi Modern 'Sajadah Panjang' karya Taufiq Ismail",
+                body: `Ada selembar sajadah panjang terbentang\nDari tepi rahim ibu hingga ke liang kubur karang\nSajadah yang senantiasa memanggil nama-Mu\nHanyut dalam bisikan angin sepoi waktu.\n\nDi atas sajadah ini aku berdiri bersujud\nMencuci noda-noda khilaf yang bertumpuk\nSebelum lonceng takdir mengetuk pintu malam\nDan menyerahkan jasadku pada sunyi yang dalam.`
+            },
+            TEKS17: {
+                title: "TEKS 17: Kutipan Puisi Modern 'Relief Batu Prambanan' karya Sitor Situmorang",
+                body: `Batu-batu hitam diam seribu tahun\nMenyimpan bisik pemahat yang telah lebur jadi debu\nTangan-tangan tak bernama menatahkan kisah Ramayana\nDi balik rintik gerimis yang membasuhi ukiran tua.\n\nZaman berganti bagaikan pusaran angin laut\nNamun candi ini tetap berdiri menantang sang waktu\nMengingatkan manusia yang kerap lupa\nBahwa keabadian seni melampaui usia jasad yang fana.`
+            },
+            TEKS18: {
+                title: "TEKS 18: Kutipan Puisi Modern 'Batu-Batu Benteng Wolio' karya S. Bahri",
+                body: `Batu-batu hitam diam membisu ratusan tahun\nMenyimpan bisik doa para leluhur yang telah lebur\nTangan-tangan tak bernama menyusun benteng keagungan\nDi balik helai angin laut yang berhembus kencang.\n\nZaman berganti bagai pusaran\nNamun tumpukan batu ini tetap tegak menantang waktu\nMengingatkan manusia yang sering alpa\nBahwa nilai kehormatan jiwa melampaui jasad yang fana.`
+            },
+            MUNCAK: {
+                title: "Kutipan Cerpen: 'Muncak Ilang dan Misteri Kehilangan' karya Irhas Widy",
+                body: `Muncak Ilang adalah salah seorang korban pemelesetan nama yang ada di Nagari Mancuang. Nama aslinya Muncak Sabai. Betul indah arti nama itu sebenarnya. Empat kali purnama lamanya Mak Kayo, bapaknya, mencari-cari dan mempertimbangkan baik dan buruk nama tersebut. Namun, karena suatu peristiwa, nama itu berubah seiring bergulirnya waktu.\n\nMak Kayo teringat untuk kali pertama ia berada di puncak Singgalang bersama istrinya yang hamil muda. Di puncak, sambil menatap lengsernya matahari ke barat, mereka sepakat mengawali nama anaknya dengan nama Muncak yang berarti puncak. Ketika seseorang berada di puncak, bersamaan dengan itu kesuksesan berada di genggamannya.\n\n"Apakah Ati ingat nama seorang anak perempuan yang tangguh, pandai bela diri, budi elok, dan mulut manis yang berada di Bukik Duo dulu? Sabai Nan Aluih, anak Rajo Babandiang maksud Uda?"\n"Iya, Ati! Kita akan menamainya dengan Muncak Sabai, semoga kelak anak kita akan memiliki tabiat seperti Sabai Nan Aluih, dihormati orang karena kepandaian dan kemurahan hatinya."`
+            },
+            ESSAY_A: {
+                title: "TEKS ESSAY A: Deskripsi Kompleks Makam Sunan Giri",
+                body: `Kompleks Makam Sunan Giri berada di atas puncak bukit Desa Giri, Kebomas, Gresik. Untuk mencapai cungkup utama tempat persemayaman Sunan Giri, peziarah harus melintasi gerbang candi bentar berbahan batu bata merah kuno serta menaiki puluhan anak tangga batu. Suasana di atas bukit terasa teduh oleh naungan pohon-pohon rindang yang berusia ratusan tahun. Angin sepoi-sepoi membawa keheningan yang menentramkan. Di ruang dalam makam, pendar lampu minyak tembaga menyinari ukiran kayu bernuansa akulturasi Jawa-Islam. Keheningan itu sesekali diwarnai oleh lantunan selawat dan bacaan Al-Qur'an khusyuk dari peziarah, menciptakan atmosfer kedamaian batin yang membawa ingatan pada kejayaan dakwah Islam abad ke-15.`
+            },
+            ESSAY_C: {
+                title: "TEKS ESSAY C: Draf Prosedur Pembuatan Minuman Jamu Tradisional Kunyit Asam",
+                body: `1. Saringlah air rebusan kunyit asam menggunakan kain kasa bersih ke dalam botol kaca bersih.\n2. Kupas kulit kunyit segar lalu parut hingga halus.\n3. Didihkan air di atas kompor, masukkan parutan kunyit, asam jawa, dan gula merah secukupnya.\n4. Cuci bersih kunyit segar di bawah air mengalir untuk menghilangkan sisa tanah sisa panen.\n5. Biarkan minuman jamu kunyit asam dingin sebelum dikonsumsi atau disimpan dalam lemari es.`
+            },
+            ESSAY_E: {
+                title: "TEKS ESSAY E: Kutipan Cerpen 'Lampion di Pesisir Tuban' karya M. Subhan",
+                body: `Kiai Jalal berdiri di tepi dermaga lama Tuban, menatap lampion-lampion merah yang bergoyang disapa angin malam pelabuhan. Di sampingnya, Koh Tjin, seorang pedagang keturunan Tionghoa tua, sedang menyeduh teh melati manis. Senyuman hangat terukir di wajah keduanya.\n\n'Dulu, leluhur kita berlayar mengarungi samudra bukan untuk menanam permusuhan, Koh. Mereka membawa sutra, keramik, rempah, dan ajaran kebaikan. Pelabuhan ini menjadi saksi betapa Islam dan budaya Nusantara menyambut siapapun dengan tangan terbuka,' ujar Kiai Jalal lembut.\n\nKoh Tjin mengangguk pelan, 'Benar Kiai. Di bawah langit Tuban ini, kita telah lama belajar bahwa perbedaan warna kulit dan bahasa justru membuat persaudaraan kita terasa seindah ukiran lampion dan kaligrafi yang berdampingan.'`
+            },
+            ESSAY_G: {
+                title: "TEKS ESSAY G: Puisi Modern 'Gumam Sepertiga Malam' karya A. Mustofa Bisri",
+                body: `Di atas hamparan sepi yang membeku\nAku mengeja kembali huruf-huruf namaku\nDi hadapan-Mu yang Maha Mengetahui rahasia angin.\n\nBerapa banyak kata telah kutulis di kertas waktu\nYang menjelma debu terbang tanpa makna?\nAmpuni aku, Ya Rabbi...\nSebelum napas terakhirku genap menjadi batas.`
+            }
+        };
+
+        // ==================== 55 SOAL TERSTRUKTUR (40 PG + 8 BENAR/SALAH + 7 ESSAY) ====================
+        const QUESTIONS = [
+            // --- BAGIAN I: PILIHAN GANDA (NO 1 - 40) ---
+            {
+                id: 1, type: 'PG', topic: 'Teks Deskripsi (Peristiwa & Perasaan)',
+                passage: 'JFK', cartoon: 'jakartaFair', cartoonCaption: 'Ilustrasi Suasana Malam Jakarta Fair Kemayoran (JFK)',
+                question: 'Berdasarkan teks "Jakarta Fair Kemayoran, Kebanggaanku", makna tersirat yang dirasakan penulis saat menyaksikan keragaman budaya dan produk lokal di JFK adalah ...',
+                options: [
+                    'JFK hanyalah pusat perbelanjaan modern yang menggantikan pasar tradisional di Jakarta.',
+                    'Perayaan ulang tahun kota menjadi momentum menumbuhkan rasa bangga, persatuan, dan kepedulian terhadap produk lokal.',
+                    'Pesta kembang api dan konser musik merupakan satu-satunya daya tarik utama bagi wisatawan luar daerah.',
+                    'Luas area 10 hektare membuat pengunjung merasa kelelahan saat berkeliling bersama keluarga.'
+                ],
+                correct: 1,
+                explanation: 'Penulis secara tersirat dan tersurat menegaskan bahwa JFK bukan sekadar belanja/hiburan, melainkan momentum persatuan, kebanggaan budaya, dan dukungan pada produk lokal.'
+            },
+            {
+                id: 2, type: 'PG', topic: 'Teks Deskripsi (Dinamika Psikologis)',
+                passage: 'TEKS1', cartoon: 'masjidDemak', cartoonCaption: 'Ilustrasi Arsitektur Atap Tumpang Tiga Masjid Agung Demak',
+                question: 'Berdasarkan Teks 1, dinamika psikologis yang paling dominan dialami oleh peziarah ketika berada di ruang utama Masjid Agung Demak adalah ...',
+                options: [
+                    'Kekaguman fisik terhadap ketahanan struktur kayu jati Saka Tatal yang bertahan ratusan tahun.',
+                    'Perasaan haru dan kontemplasi spiritual mendalam yang dipicu oleh kesunyian sakral dan simbolisme arsitektur.',
+                    'Kecemasan akan perubahan zaman yang mengikis keaslian aroma minyak gaharu dan furnitur masjid.',
+                    'Keheranan atas kejanggalan kombinasi udara dingin marmer dengan hembusan angin pantai utara.'
+                ],
+                correct: 1,
+                explanation: 'Kesunyian mendalam, pendar keemasan, dan simbolisme atap tumpang tiga memicu perasaan haru dan kontemplasi spiritual yang menyentuh sanubari.'
+            },
+            {
+                id: 3, type: 'PG', topic: 'Teks Deskripsi (Simpulan Tersirat)',
+                passage: 'TEKS1',
+                question: 'Simpulan tersirat mengenai hubungan antara elemen arsitektural Masjid Agung Demak dengan sublimasi nilai spiritual dalam Teks 1 adalah ...',
+                options: [
+                    'Konstruksi atap tumpang tiga dirancang semata-mata untuk menyesuaikan iklim tropis pesisir Jawa.',
+                    'Setiap detail fisik arsitektur difungsikan sebagai media visualisasi tahapan pencapaian kerohanian umat.',
+                    'Penggunaan tiang Saka Tatal bertujuan untuk menggantikan peran marmer yang berhawa dingin.',
+                    'Keheningan ruang utama sengaja diciptakan melalui pembatasan jumlah peziarah yang masuk.'
+                ],
+                correct: 1,
+                explanation: 'Atap tumpang tiga melambangkan tingkatan akidah (Islam, Iman, Ihsan) sehingga elemen fisiknya menjadi visualisasi tahapan kerohanian.'
+            },
+            {
+                id: 4, type: 'PG', topic: 'Teks Deskripsi (Citraan & Gaya Deskripsi)',
+                passage: 'TEKS1',
+                question: 'Gaya deskripsi penulis pada Teks 1 dalam menggabungkan indra penglihatan, penciuman, dan pendengaran bertujuan untuk ...',
+                options: [
+                    'Membuktikan ketebalan ukiran jati Saka Tatal kepada pembaca secara ilmiah.',
+                    'Membangun imajinasi pembaca agar merasakan secara riil atmosfer nostalgia kultural-religius yang sublim.',
+                    'Menjelaskan teknik pembuatan minyak gaharu tradisional khas Kesultanan Demak.',
+                    'Menyajikan data statistik kunjungan peziarah di pantai utara Jawa abad ke-15.'
+                ],
+                correct: 1,
+                explanation: 'Perpaduan citraan visual (pendar keemasan), auditif (detak jam, gesekan jubah), dan penciuman (minyak gaharu) menghadirkan suasana nyata di benak pembaca.'
+            },
+            {
+                id: 5, type: 'PG', topic: 'Teks Deskripsi (Perasaan & Suasana)',
+                passage: 'TEKS2',
+                question: 'Berdasarkan Teks 2, dinamika emosional yang paling dominan dirasakan pengunjung saat berada di dalam balairung utama Istana Siak adalah ...',
+                options: [
+                    'Keheranan atas perbedaan kontras antara gaya arsitektur Eropa dan corak Melayu.',
+                    'Perasaan takjub dan ketenangan batiniah yang dipicu oleh keheningan sakral serta kejayaan sejarah.',
+                    'Kecemasan akan pudarnya keaslian warna keemasan pada cermin antik akibat usia zaman.',
+                    'Kebingungan menentukan arah pandang akibat pantulan pendar lampu kristal.'
+                ],
+                correct: 1,
+                explanation: 'Pada akhir paragraf disebutkan suasana ruangan menghadirkan nuansa kewibawaan sejarah yang sublim dan membawa ketenangan batin.'
+            },
+            {
+                id: 6, type: 'PG', topic: 'Teks Deskripsi (Informasi Tersirat)',
+                passage: 'TEKS3',
+                question: 'Informasi tersirat mengenai perasaan kolektif masyarakat saat mengarak Gunungan pada Teks 3 adalah ...',
+                options: [
+                    'Ketakutan akan habisnya pasokan hasil pertanian di wilayah Keraton Yogyakarta.',
+                    'Kegembiraan dan kepasrahan spiritual yang terwujud melalui optimisme memperoleh keberkahan hidup.',
+                    'Kekecewaan karena suara gamelan tertutup oleh asap kemenyan dan riuh penonton.',
+                    'Kekesalan akibat himpitan fisik antarwarga di alun-alun utara keraton.'
+                ],
+                correct: 1,
+                explanation: 'Wajah yang tampak berbinar memancarkan pengharapan penuh keyakinan akan berkah menunjukkan kegembiraan dan optimisme spiritual.'
+            },
+            {
+                id: 7, type: 'PG', topic: 'Teks Deskripsi (Citraan Auditif)',
+                passage: 'TEKS3',
+                question: 'Kalimat deskripsi berikut yang menunjukkan penggunaan indra pendengaran (auditif) sekaligus menciptakan latar suasana magis adalah ...',
+                options: [
+                    'Wajah-wajah legam para petani tampak berbinar memancarkan pengharapan penuh keyakinan.',
+                    'Alun nada Gamelan Kyai Kanjeng Kiai Guntur Madu berkumandang magis, membelah riuh rendah lautan manusia.',
+                    'Udara malam penuh dengan asap kemenyan yang membumbung tipis di alun-alun utara.',
+                    'Gunungan Raksasa hasil bumi dikeluarkan dari balik dinding tebal baluwarti keraton.'
+                ],
+                correct: 1,
+                explanation: 'Frasa "alun nada Gamelan ... berkumandang magis" secara langsung melibatkan indra pendengaran.'
+            },
+            {
+                id: 8, type: 'PG', topic: 'Teks Deskripsi (Suasana Batin)',
+                passage: 'TEKS4',
+                question: 'Informasi tersirat mengenai suasana perasaan yang dihadirkan dalam deskripsi Candi Muara Takus pada Teks 4 adalah ...',
+                options: [
+                    'Kekhawatiran warga akan ancaman luapan air Sungai Kampar Kanan yang mengikis stupa.',
+                    'Ketenteraman jiwa dan kekaguman atas keharmonisan antara warisan sejarah dengan alam sekitar.',
+                    'Ketegangan akibat terisolasinya situs candi di balik rimbunnya hutan tropis.',
+                    'Kecewa karena tidak ditemukannya ukiran emas pada dinding batu bata merah.'
+                ],
+                correct: 1,
+                explanation: 'Suasana hening, gemericik sungai, dan keteguhan spiritual leluhur merawat alam melahirkan ketenteraman jiwa dan kekaguman.'
+            },
+            {
+                id: 9, type: 'PG', topic: 'Teks Deskripsi (Makna Simbol Budaya)',
+                passage: 'TEKS5', cartoon: 'waeRebo', cartoonCaption: 'Ilustrasi Rumah Adat Mbaru Niang dan Compang di Desa Wae Rebo',
+                question: 'Makna peristiwa ritual di sekitar "compang" berdasarkan deskripsi Teks 5 adalah ...',
+                options: [
+                    'Perayaan pesta panen komersial yang diperuntukkan bagi wisatawan mancanegara.',
+                    'Pusat konsolidasi sakral untuk mengikat kesatuan komunitas dengan leluhur dan Sang Pencipta.',
+                    'Lokasi pembangunan rumah adat baru bagi warga yang belum memiliki Mbaru Niang.',
+                    'Tempat pertukaran barang kebutuhan sehari-hari antarwarga Manggarai.'
+                ],
+                correct: 1,
+                explanation: 'Compang dijelaskan sebagai batu altar sakral pusat ritual yang mencerminkan penghormatan warga terhadap leluhur dan Sang Pencipta.'
+            },
+            {
+                id: 10, type: 'PG', topic: 'Teks Deskripsi (Kulturo-Religius)',
+                passage: 'TEKS6',
+                question: 'Makna peristiwa kultural-religius yang terkandung dalam deskripsi Masjid Raya Baiturrahman pada Teks 6 adalah ...',
+                options: [
+                    'Penjualan marmer Spanyol sebagai komoditas utama perdagangan pesisir Aceh.',
+                    'Ketahanan spiritual dan keagungan simbol peradaban Islam Aceh yang menyatukan masyarakat.',
+                    'Pembangunan kolam rencong untuk sarana olahraga air bagi pengunjung.',
+                    'Pembatasan kunjungan jamaah pada jam-jam ibadah tertentu.'
+                ],
+                correct: 1,
+                explanation: 'Kalimat penutup Teks 6 menegaskan masjid ini sebagai simbol ketahanan jiwa dan benteng keimanan rakyat Aceh.'
+            },
+            {
+                id: 11, type: 'PG', topic: 'Makna Denotatif & Konotatif',
+                question: 'Perhatikan kalimat berikut:\n"Kota Samarkand pada masa Jalur Sutra menjadi benteng pengetahuan yang memancarkan pendar kebudayaan Islam ke seluruh penjuru Asia Tengah."\n\nKata "benteng" dalam kalimat tersebut digunakan secara konotatif yang bermakna ...',
+                options: [
+                    'Bangunan tembok tebal tempat pertahanan militer dari serangan musuh luar.',
+                    'Pusat perlindungan dan pengembangan keilmuan yang kuat dan tidak mudah goyah.',
+                    'Kawasan terisolasi yang tertutup bagi pendatang dan pedagang asing.',
+                    'Struktur batu bata tua yang dibangun oleh arsitek era Kesultanan Abbasiyah.'
+                ],
+                correct: 1,
+                explanation: 'Secara konotatif, "benteng pengetahuan" berarti pusat pertahanan/pengembangan ilmu yang kokoh.'
+            },
+            {
+                id: 12, type: 'PG', topic: 'Makna Denotatif Murni',
+                question: 'Kalimat berikut yang menggunakan kata bermakna DENOTATIF secara murni tanpa nuansa kiasan adalah ...',
+                options: [
+                    'Sunan Kalijaga menenun benang-benang toleransi dalam dakwah penyebaran Islam di tanah Jawa.',
+                    'Para perajin mengukur dan memotong kain mori sepanjang dua meter sebelum proses pencantingan batik.',
+                    'Samudra pasang di dada pemuda itu ketika mendengarkan alunan seruling bambu malam hari.',
+                    'Kota tua Ternate menyimpan ingatan manis tentang kejayaan rempah-rempah Nusantara.'
+                ],
+                correct: 1,
+                explanation: 'Mengukur dan memotong kain mori sepanjang dua meter merupakan aktivitas fisik bermakna lugas/denotatif.'
+            },
+            {
+                id: 13, type: 'PG', topic: 'Makna Kiasan / Konotatif',
+                question: 'Cermati frasa bercetak kapital berikut:\n"Perjuangan para wali dalam menyebarkan ajaran Islam telah MEMATAHKAN GUMPALAN BATU KEKERASAN dengan kelembutan tutur kata."\n\nBerdasarkan konteks deskripsi tersebut, makna kiasan frasa tersebut adalah ...',
+                options: [
+                    'Hancurnya monumen batu akibat bencana alam di pesisir utara.',
+                    'Meluluhkan penolakan keras dan permusuhan melalui kebaikan serta keteladanan akhlak.',
+                    'Memotong material batu candi untuk dijadikan bahan bangunan masjid.',
+                    'Mengalahkan pasukan musuh dalam peperangan terbuka menggunakan senjata canggih.'
+                ],
+                correct: 1,
+                explanation: '"Gumpalan batu kekerasan" adalah kiasan bagi sikap keras kepala/permusuhan yang diluluhkan dengan kelembutan.'
+            },
+            {
+                id: 14, type: 'PG', topic: 'Konotatif Positif dalam Budaya',
+                question: 'Pasangan kata berikut yang menunjukkan perubahan dari makna DENOTATIF menjadi makna KONOTATIF POSITIF dalam konteks penulisan deskripsi budaya adalah ...',
+                options: [
+                    'Batu (benda keras) → Hati batu (sulit dinasihati)',
+                    'Muara (ujung sungai) → Muara peradaban (pusat perjumpaan kebudayaan)',
+                    'Malam (waktu gelap) → Gelap mata (hilang kesabaran)',
+                    'Akar (bagian tumbuhan) → Akar permasalahan (sumber konflik)'
+                ],
+                correct: 1,
+                explanation: '"Muara peradaban" memiliki nilai rasa positif karena bermakna titik temu kemajuan berbagai budaya.'
+            },
+            {
+                id: 15, type: 'PG', topic: 'Majas dalam Teks Deskripsi',
+                question: 'Bacalah paragraf deskripsi berikut:\n"Ukiran kayu Jepara bukan sekadar goresan pahat di atas papan tebal. Setiap lekukannya bernapas, menyanyikan simfoni keikhlasan para pengrajin yang mengabadikan doa dalam tiap jengkal kayu jati."\n\nMajas yang dominan membentuk ungkapan kiasan pada paragraf tersebut adalah ...',
+                options: [
+                    'Hiperbola dan Litotes',
+                    'Personifikasi dan Metafora',
+                    'Alusio dan Simile',
+                    'Ironi dan Sinekdoke'
+                ],
+                correct: 1,
+                explanation: 'Lekukan kayu "bernapas dan menyanyikan" adalah personifikasi, sedangkan "simfoni keikhlasan" adalah metafora.'
+            },
+            {
+                id: 16, type: 'PG', topic: 'Konotatif Negatif',
+                question: 'Perhatikan opsi penggunaan kata "dingin" dalam empat kalimat berikut. Kalimat yang menggunakan kata "dingin" dengan makna KONOTATIF KELAM/NEGATIF adalah ...',
+                options: [
+                    'Air sungai yang dingin menyegarkan wajah para peziarah di kompleks Candi Cetho.',
+                    'Sikap dingin penguasa kolonial membekukan harapan para petani rempah di Banda.',
+                    'Angin dingin pegunungan merayap di antara celah dinding kayu rumah adat.',
+                    'Lantai batu tempat wudu terasa dingin di bawah telapak kaki para jamaah.'
+                ],
+                correct: 1,
+                explanation: '"Sikap dingin" bermakna kiasan kejam, acuh tak acuh, dan tidak berperasaan (konotatif negatif).'
+            },
+            {
+                id: 17, type: 'PG', topic: 'Penyuntingan Diksi Kiasan',
+                question: 'Perhatikan kalimat deskripsi berikut:\n"Di bawah naungan kubah emas Masjid Dian Al-Mahri, ketenangan menyiram jiwa-jiwa yang dahaga akan ketenteraman batin."\n\nPerbaikan yang paling tepat agar kata bermakna kiasan "menyiram" menggugah emosi deskriptif yang lebih presisi dan artistik adalah ...',
+                options: [
+                    'Mengganti "menyiram" menjadi "mencuci" agar berkesan lebih bersih.',
+                    'Mengganti "menyiram" menjadi "membasuh" atau "mengaliri" untuk memperkuat efek penyejuk keagamaan.',
+                    'Mengganti "menyiram" menjadi "menyemprot" agar terasa lebih kuat alirannya.',
+                    'Mengganti "menyiram" menjadi "menumpahkan" agar memperbanyak volume airnya.'
+                ],
+                correct: 1,
+                explanation: 'Diksi "membasuh" memiliki nilai rasa yang lembut, puitis, dan sakral dibandingkan "menyiram".'
+            },
+            {
+                id: 18, type: 'PG', topic: 'Perbandingan Makna Kata',
+                question: 'Analisis perbandingan makna kata "cahaya" dalam dua kalimat deskripsi berikut:\n(1) Cahaya lampu gantung kristal menerangi seluruh sudut ruang salat.\n(2) Kitab-kitab klasik karya ulama Nusantara menjadi cahaya petunjuk di tengah kegelapan norma.\n\nSimpulan perbandingan fungsi makna kata "cahaya" pada kedua kalimat tersebut adalah ...',
+                options: [
+                    'Kalimat (1) bermakna konotatif, kalimat (2) bermakna denotatif.',
+                    'Kalimat (1) bermakna denotatif (fisik), kalimat (2) bermakna konotatif (pedoman hidup/ilmu).',
+                    'Kedua kalimat sama-sama menggunakan makna kiasan hiperbolis.',
+                    'Kedua kalimat menggunakan makna denotatif ilmiah dalam fisika optik.'
+                ],
+                correct: 1,
+                explanation: 'Kalimat (1) merujuk sinar fisik lampu (denotatif), sedangkan kalimat (2) merujuk pencerahan ilmu/pedoman (konotatif).'
+            },
+            {
+                id: 19, type: 'PG', topic: 'Perbandingan Makna Kata',
+                question: 'Analisis perbandingan makna kata "akar" dalam dua kalimat berikut:\n(1) Akar pohon jati tua menembus sela-sela batu candi.\n(2) Kebijakan gotong royong memiliki akar yang kuat dalam tradisi luhur Nusantara.\n\nSimpulan perbandingan makna kata "akar" adalah ...',
+                options: [
+                    'Kalimat (1) bermakna konotatif, kalimat (2) bermakna denotatif.',
+                    'Kalimat (1) bermakna denotatif (bagian tumbuhan), kalimat (2) bermakna konotatif (sumber/landasan tradisi).',
+                    'Kedua kalimat menggunakan makna kiasan hiperbola.',
+                    'Kedua kalimat menggunakan istilah teknis ilmu biologi.'
+                ],
+                correct: 1,
+                explanation: 'Akar pada kalimat (1) adalah organ tumbuhan (denotatif), pada kalimat (2) adalah landasan/asal-usul budaya (konotatif).'
+            },
+            {
+                id: 20, type: 'PG', topic: 'Teks Prosedur (Konsekuensi Logis)',
+                passage: 'TEKS7',
+                question: 'Berdasarkan Teks 7, konsekuensi paling krusial apabila langkah nomor 2 (pengujian pH kertas) dilompati langsung ke langkah nomor 3 adalah ...',
+                options: [
+                    'Kertas jepang tidak akan dapat menempel pada bagian kertas yang berlubang.',
+                    'Risiko pemberian konsentrasi larutan deasidifikasi yang tidak tepat yang dapat merusak struktur serat daluwang tua.',
+                    'Kotak bebas asam akan terkontaminasi oleh debu mikro yang belum tersemprot.',
+                    'Kuas bulu halus akan kehilangan kelembutannya saat membersihkan naskah.'
+                ],
+                correct: 1,
+                explanation: 'Pengujian pH menentukan tingkat kerusakan kimiawi sehingga dosis larutan kalsium hidroksida encer dapat disesuaikan secara aman.'
+            },
+            {
+                id: 21, type: 'PG', topic: 'Teks Prosedur (Evaluasi Instruksi)',
+                passage: 'TEKS7',
+                question: 'Alasan logis pengeringan manuskrip (langkah 4 Teks 7) dilarang menggunakan sinar matahari langsung adalah ...',
+                options: [
+                    'Sinar ultraviolet matahari dapat memicu fotodegradasi yang mempercepat kerapuhan zat selulosa dan memudarkan tinta kuno.',
+                    'Sinar matahari akan meningkatkan kelembapan udara hingga melebihi batas 55%.',
+                    'Suhu panas matahari membuat perekat metil selulosa menguap dan hilang tanpa bekas.',
+                    'Kertas serap (blotting paper) akan berubah warna menjadi hitam pekat.'
+                ],
+                correct: 0,
+                explanation: 'Radiasi UV sinar matahari langsung merusak serat selulosa naskah kuno (fotodegradasi) dan memudarkan tinta.'
+            },
+            {
+                id: 22, type: 'PG', topic: 'Teks Prosedur (Digitalisasi Naskah)',
+                passage: 'TEKS8',
+                question: 'Berdasarkan Teks 8, konsekuensi paling kritis jika langkah nomor 3 (pemflataan bersuhu rendah) menggunakan suhu di atas 80°C adalah ...',
+                options: [
+                    'Berkas digital tidak dapat tersimpan dalam format TIFF uncompressed.',
+                    'Kertas naskah kuno yang rapuh akan mengalami kerusakan termal dan kerapuhan serat selulosa yang permanen.',
+                    'Kuas bulu halus pada langkah nomor 1 akan kehilangan kelembutannya.',
+                    'Pemindai overhead akan menolak mengambil gambar citra manuskrip.'
+                ],
+                correct: 1,
+                explanation: 'Suhu tinggi (>80°C) menghanguskan dan merapuhkan serat kertas kuno secara permanen.'
+            },
+            {
+                id: 23, type: 'PG', topic: 'Teks Prosedur (Sebab-Akibat)',
+                passage: 'TEKS9', cartoon: 'batikCanting', cartoonCaption: 'Ilustrasi Proses Nglowong dalam Pembuatan Batik Tulis Canting',
+                question: 'Menganalisis hubungan sebab-akibat pada langkah nomor 2 Teks 9, jika suhu lilin malam terlalu panas (melebihi 90°C) saat dicantingkan, dampaknya terhadap hasil garis batik adalah ...',
+                options: [
+                    'Lilin malam akan serta-merta membeku di dalam saluran ceratan canting.',
+                    'Lilin malam terlalu encer sehingga merembes keluar dari garis pola dan merusak ketajaman motif batik.',
+                    'Warna indigofera tidak akan dapat menempel pada serat kain mori sutra.',
+                    'Proses nglorot memerlukan waktu perebusan dua kali lebih lama.'
+                ],
+                correct: 1,
+                explanation: 'Lilin malam yang terlalu panas menjadi terlalu encer sehingga meleber keluar garis pola pensil.'
+            },
+            {
+                id: 24, type: 'PG', topic: 'Teks Prosedur (Kelogisan Urutan)',
+                passage: 'TEKS9',
+                question: 'Evaluasi kelogisan urutan prosedur Teks 9: Jika pencelupan warna indigofera (langkah 5) dilakukan sebelum proses nembok (langkah 4), kelemahan fatal yang terjadi adalah ...',
+                options: [
+                    'Bagian kain yang seharusnya berwarna putih akan terlanjur ternoda oleh warna biru indigo.',
+                    'Kain mori sutra akan terbakar saat dipanaskan di atas wajan tembaga.',
+                    'Pensil 2B pada draf pola akan hilang dan tidak dapat digambar ulang.',
+                    'Proses pembilasan air bersih memerlukan tambahan soda abu lebih banyak.'
+                ],
+                correct: 0,
+                explanation: 'Fungsi proses nembok (langkah 4) adalah menutup bagian kain agar tetap putih saat dicelup zat warna (langkah 5).'
+            },
+            {
+                id: 25, type: 'PG', topic: 'Teks Prosedur (Preservasi Tekstil)',
+                passage: 'TEKS10',
+                question: 'Menganalisis hubungan sebab-akibat pada langkah nomor 4 Teks 10, jika kain songket disimpan dengan cara dilipat (bukan digulung pada tabung karton), dampaknya adalah ...',
+                options: [
+                    'Warna benang emas songket akan berubah menjadi warna merah indigo secara spontan.',
+                    'Benang emas dan benang pakan pada garis lipatan akan patah dan merusak motif tenunan secara permanen.',
+                    'Tabung karton bebas asam akan berjamur karena kekurangan udara.',
+                    'Kain mori pembungkus akan menyerap seluruh lapisan minyak benang.'
+                ],
+                correct: 1,
+                explanation: 'Benang logam/emas pada songket bersifat kaku sehingga lipatan tajam akan mematahkan benang emas tersebut.'
+            },
+            {
+                id: 26, type: 'PG', topic: 'Teks Prosedur (Urutan Logis Umum)',
+                question: 'Urutan runtut prosedur pembersihan dan penyimpanan benda cagar budaya yang paling logis adalah ...',
+                options: [
+                    'Pembersihan fisik → Pengukuran kondisi → Penstabilan → Pembungkusan khusus → Penyimpanan terkontrol.',
+                    'Penyimpanan terkontrol → Pembungkusan khusus → Pembersihan fisik → Penstabilan.',
+                    'Pembungkusan khusus → Pembersihan fisik → Penyimpanan terkontrol → Pengukuran kondisi.',
+                    'Penstabilan → Penyimpanan terkontrol → Pembungkusan khusus → Pembersihan fisik.'
+                ],
+                correct: 0,
+                explanation: 'Prosedur konservasi dimulai dari membersihkan debu, mengukur kondisi (pH/kelembapan), menstabilkan, membungkus, lalu menyimpan.'
+            },
+            {
+                id: 27, type: 'PG', topic: 'Teks Cerpen (Gagasan Tersirat)',
+                passage: 'TEKS11',
+                question: 'Gagasan utama tersirat yang ingin disampaikan pengarang melalui konflik pada Teks 11 ("Lilin Kecil di Surau Lapuk") adalah ...',
+                options: [
+                    'Kemenangan mutlak pengembang komersial dalam menguasai lahan-lahan ibadah di pedesaan.',
+                    'Pertentangan antara nilai materialisme modern dengan keteguhan prinsip spiritual-kultural masyarakat.',
+                    'Ketidakmampuan warga desa dalam merawat struktur kayu papan surau peninggalan leluhur.',
+                    'Pentingnya memperbanyak penerangan lilin saat terjadi pemadaman listrik di surau tua.'
+                ],
+                correct: 1,
+                explanation: 'Konflik antara tawaran ratusan lembar uang proyek komersial melawan keteguhan iman Kiai Syakir mencerminkan benturan materialisme vs nilai spiritual.'
+            },
+            {
+                id: 28, type: 'PG', topic: 'Teks Cerpen (Simbolisme)',
+                passage: 'TEKS11',
+                question: 'Simbolisme "nyala lilin kecil yang bergoyang tertiup angin malam" dalam konteks cerita Teks 11 melambangkan ...',
+                options: [
+                    'Ketiadaan daya listrik yang memadai di kawasan pembangunan komersial.',
+                    'Harapan dan keimanan yang tetap bertahan menerangi jiwa di tengah gempuran ujian kehidupan modern.',
+                    'Bahaya kebakaran yang mengancam dinding jati kayu surau tua.',
+                    'Keletihan fisik Makatita dan Kiai Syakir setelah beraktivitas seharian.'
+                ],
+                correct: 1,
+                explanation: 'Lilin kecil yang tetap menyala meski tertiup angin menyimbolkan iman dan harapan spiritual yang bertahan diterpa cobaan.'
+            },
+            {
+                id: 29, type: 'PG', topic: 'Teks Cerpen (Perwatakan Tokoh)',
+                passage: 'TEKS12',
+                question: 'Perwatakan tokoh Tengku Mansur yang digambarkan melalui dialog dan perilakunya pada Teks 12 ("Pelita di Pesisir Siak") adalah ...',
+                options: [
+                    'Teguh pada prinsip, menghargai nilai sejarah keluarga, dan tidak tergiur materi.',
+                    'Materialistis, emosional, dan memprovokasi warga pesisir untuk berunjuk rasa.',
+                    'Penakut, ragu-ragu, dan menyerahkan keputusan sepenuhnya kepada pemuda berjas.',
+                    'Kesepian, pesimistis, dan membenci perkembangan zaman di kotanya.'
+                ],
+                correct: 0,
+                explanation: 'Tengku Mansur menolak ganti rugi besar demi menjaga kehormatan, identitas, dan warisan kakeknya.'
+            },
+            {
+                id: 30, type: 'PG', topic: 'Teks Cerpen (Pesan Filosofis)',
+                passage: 'TEKS13', cartoon: 'ukirJepara', cartoonCaption: 'Ilustrasi Pahat Besi Tua dan Ukiran Sulur Bunga Teratai Mbah Joyo',
+                question: 'Pesan filosofis mendalam yang disampaikan Mbah Joyo kepada Rangga pada Teks 13 ("Pahat Jiwa Mbah Joyo") adalah ...',
+                options: [
+                    'Mesin ukir modern terlalu mahal untuk dibeli oleh pengrajin kayu tradisional di desa.',
+                    'Nilai otentik sebuah karya seni terletak pada jiwa, kesadaran spiritual, dan rasa yang dituangkan oleh pembuatnya.',
+                    'Kayu jati sisa bangunan kuno tidak cocok jika diproses menggunakan mesin laser modern.',
+                    'Seorang sarjana teknik harus belajar cara memegang pahat besi yang ukurannya tinggal separuh.'
+                ],
+                correct: 1,
+                explanation: 'Mbah Joyo menegaskan bahwa mesin punya kecepatan, tetapi tak punya hati dan doa/selawat yang menghidupkan karya seni.'
+            },
+            {
+                id: 31, type: 'PG', topic: 'Teks Cerpen (Perbedaan Sudut Pandang)',
+                passage: 'TEKS13',
+                question: 'Perbedaan mendasar pandangan dunia (worldview) antara tokoh Rangga dan Mbah Joyo pada Teks 13 adalah ...',
+                options: [
+                    'Rangga berorientasi pada efisiensi dan kuantitas, sedangkan Mbah Joyo berorientasi pada proses spiritual dan kualitas estetis batiniah.',
+                    'Rangga menyukai seni ukir kuno, sedangkan Mbah Joyo ingin menjual pabrik mesin ukir di kota.',
+                    'Rangga sangat membenci kayu jati, sedangkan Mbah Joyo menolak melafalkan selawat.',
+                    'Rangga ingin menjadi pengrajin kayu, sedangkan Mbah Joyo memaksanya menjadi sarjana teknik.'
+                ],
+                correct: 0,
+                explanation: 'Rangga melihat dari sisi kecepatan dan jumlah (mesin laser), sementara Mbah Joyo memaknai seni sebagai ibadah dan ketulusan rasa.'
+            },
+            {
+                id: 32, type: 'PG', topic: 'Teks Cerpen (Latar Suasana)',
+                passage: 'TEKS14',
+                question: 'Latar suasana yang terbangun dalam kutipan cerpen Teks 14 ("Pahat Kelana Syekh Nuruddin") adalah ...',
+                options: [
+                    'Hening, hangat, dan kontemplatif dalam keasrian iklim kerohanian pesantren.',
+                    'Bising, tergesa-gesa, dan riuh oleh suara mesin ukir pabrik.',
+                    'Tegang, dipenuhi perselisihan sengit antara guru dan murid.',
+                    'Menakutkan dan dipenuhi keputusasaan para tokohnya.'
+                ],
+                correct: 0,
+                explanation: 'Dialog lembut antara guru dan santri di serambi pesantren yang disertai zikir menghadirkan suasana hangat dan kontemplatif.'
+            },
+            {
+                id: 33, type: 'PG', topic: 'Teks Cerpen (Kaidah Kebahasaan)',
+                question: 'Cermati kutipan berikut:\n"Beberapa tahun yang lalu, lahirlah seorang bayi mungil di tengah keluarga itu. Lalu, suatu malam, ia bermimpi bertemu mendiang kakeknya."\n\nDua kaidah kebahasaan cerpen yang tampak menonjol pada kutipan tersebut adalah ...',
+                options: [
+                    'Kalimat bermakna lampau ("beberapa tahun yang lalu") dan konjungsi kronologis ("lalu").',
+                    'Kalimat langsung (dialog) dan majas ironi.',
+                    'Kata kerja imperatif dan istilah teknis biologi.',
+                    'Kalimat tak langsung dan rima akhir bersajak a-b-a-b.'
+                ],
+                correct: 0,
+                explanation: 'Frasa "beberapa tahun yang lalu" menandai kalimat bermakna lampau, dan kata "lalu" merupakan konjungsi kronologis (urutan waktu).'
+            },
+            {
+                id: 34, type: 'PG', topic: 'Teks Puisi Modern (Makna Lambang)',
+                passage: 'TEKS15', cartoon: 'sajadahPanjang', cartoonCaption: 'Ilustrasi Puisi "Sajadah Panjang" karya Taufiq Ismail',
+                question: 'Makna kiasan dari lambang "sajadah panjang" dalam puisi karya Taufiq Ismail (Teks 15) adalah ...',
+                options: [
+                    'Kain penutup jenazah yang dibeli dari pasar tradisional.',
+                    'Rentang seluruh perjalanan hidup manusia yang harus diisi dengan ibadah dan pengabdian pada Tuhan.',
+                    'Karpet karang yang terbentang di sepanjang pantai tempat berwisata.',
+                    'Waktu salat berjamaah yang dilaksanakan di masjid agung.'
+                ],
+                correct: 1,
+                explanation: '"Dari tepi rahim ibu hingga ke liang kubur" menegaskan bahwa sajadah panjang adalah metafora perjalanan hidup manusia.'
+            },
+            {
+                id: 35, type: 'PG', topic: 'Teks Puisi Modern (Citraan)',
+                passage: 'TEKS15',
+                question: 'Citraan yang paling dominan terdapat pada bait kedua puisi ("Mencuci noda-noda khilaf... Sebelum lonceng takdir mengetuk pintu malam") adalah ...',
+                options: [
+                    'Citraan Penglihatan dan Penciuman',
+                    'Citraan Penglihatan (Gerak/Visual) dan Pendengaran (Auditif)',
+                    'Citraan Pengecap dan Perabaan',
+                    'Citraan Penciuman dan Perasaan Panas'
+                ],
+                correct: 1,
+                explanation: '"Berdiri bersujud/mencuci" menimbulkan citraan visual/gerak, sedangkan "lonceng takdir mengetuk" menimbulkan citraan auditif.'
+            },
+            {
+                id: 36, type: 'PG', topic: 'Teks Puisi Modern (Makna Frasa)',
+                passage: 'TEKS15',
+                question: 'Makna frasa "sebelum lonceng takdir mengetuk pintu malam" pada bait kedua puisi Teks 15 adalah ...',
+                options: [
+                    'Sebelum penjaga malam membunyikan tiang listrik di pos ronda.',
+                    'Sebelum datangnya ajal / kematian yang mengakhiri kesempatan bertobat di dunia.',
+                    'Sebelum waktu salat Isya berakhir pada sepertiga malam terakhir.',
+                    'Sebelum matahari terbit di ufuk timur pada pagi hari.'
+                ],
+                correct: 1,
+                explanation: 'Lonceng takdir dan pintu malam melambangkan datangnya kematian yang menutup kesempatan amal di dunia.'
+            },
+            {
+                id: 37, type: 'PG', topic: 'Teks Puisi Modern (Gagasan Filosofis)',
+                passage: 'TEKS17',
+                question: 'Gagasan filosofis yang tersurat dan tersirat dalam puisi "Relief Batu Prambanan" karya Sitor Situmorang (Teks 17) adalah ...',
+                options: [
+                    'Kekuatan batu hitam Prambanan yang tidak bisa hancur oleh guncangan gempa bumi.',
+                    'Nilai karya seni kebudayaan yang abadi melampaui batas usia fisik pembuatnya yang fana.',
+                    'Kehebatan para pemahat zaman dahulu yang tidak membutuhkan upah uang.',
+                    'Bahaya rintik gerimis yang dapat mengikis ukiran tua candi batu.'
+                ],
+                correct: 1,
+                explanation: 'Tersurat pada larik penutup: "Bahwa keabadian seni melampaui usia jasad yang fana."'
+            },
+            {
+                id: 38, type: 'PG', topic: 'Teks Puisi Modern (Majas Personifikasi)',
+                passage: 'TEKS17',
+                question: 'Majas personifikasi dalam Teks 17 ("Relief Batu Prambanan") ditunjukkan oleh larik ...',
+                options: [
+                    'Batu-batu hitam diam seribu tahun / Menyimpan bisik pemahat',
+                    'Tangan-tangan tak bernama menatahkan kisah Ramayana',
+                    'Di balik rintik gerimis yang membasuhi ukiran tua',
+                    'Zaman berganti bagaikan pusaran angin laut'
+                ],
+                correct: 0,
+                explanation: 'Benda mati ("batu-batu hitam") digambarkan memiliki sifat manusia ("diam" dan "menyimpan bisik").'
+            },
+            {
+                id: 39, type: 'PG', topic: 'Teks Puisi Modern (Enjambemen)',
+                passage: 'TEKS18',
+                question: 'Efek dari penggunaan pemutusan larik (enjambemen) "Mengingatkan manusia yang sering alpa / Bahwa nilai kehormatan jiwa melampaui jasad yang fana" pada Teks 18 adalah ...',
+                options: [
+                    'Memberikan penekanan jeda rasa untuk menegaskan kesadaran filosofis tentang hakikat kehormatan manusia.',
+                    'Mengaburkan makna larik pertama sehingga tidak berhubungan dengan larik kedua.',
+                    'Mempercepat tempo pembacaan puisi agar terdengar seperti berita lisan.',
+                    'Membuat pembaca merasa bingung dengan susunan kata.'
+                ],
+                correct: 0,
+                explanation: 'Enjambemen memberi jeda emosional agar pembaca merenungkan pesan utama pada larik berikutnya.'
+            },
+            {
+                id: 40, type: 'PG', topic: 'Teks Puisi Modern (Makna Kiasan)',
+                passage: 'TEKS18',
+                question: 'Makna kiasan dari frasa "tangan-tangan tak bernama menyusun benteng keagungan" pada bait pertama Teks 18 adalah ...',
+                options: [
+                    'Para pekerja paksa yang identitas resminya sengaja dihilangkan oleh penguasa zaman dahulu.',
+                    'Ketulusan pengabdian dan keikhlasan para leluhur yang berkarya dan berjuang tanpa mengejar ketenaran atau imbalan nama pribadi.',
+                    'Ketidakmampuan masyarakat kuno dalam mencatat dokumen silsilah dan arsip sejarah pembangunan benteng.',
+                    'Kehadiran kekuatan gaib yang membantu masyarakat pesisir mendirikan benteng di tengah hempasan angin laut.'
+                ],
+                correct: 1,
+                explanation: '"Tangan-tangan tak bernama" melambangkan para pahlawan/leluhur anonim yang berjuang tulus tanpa pamrih ketenaran.'
+            },
+
+            // --- BAGIAN II: BENAR / SALAH (NO 41 - 48) ---
+            {
+                id: 41, type: 'BS', topic: 'Pemahaman Cerpen (Asesmen Kognisi)',
+                passage: 'MUNCAK',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan kutipan cerpen "Muncak Ilang dan Misteri Kehilangan":\n\n"Mak Kayo dan istrinya memilih kata \'Muncak\' sebagai awalan nama anaknya karena mereka berharap kelak anaknya dapat mencapai puncak kesuksesan dalam hidup."',
+                options: ['Benar', 'Salah'],
+                correct: 0,
+                explanation: 'BENAR. Dalam teks disebutkan: "Ketika seseorang berada di puncak, bersamaan dengan itu kesuksesan berada di genggamannya. Bukankah itu harapan setiap orang tua terhadap anaknya?"'
+            },
+            {
+                id: 42, type: 'BS', topic: 'Pemahaman Cerpen (Asesmen Kognisi)',
+                passage: 'MUNCAK',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan kutipan cerpen "Muncak Ilang dan Misteri Kehilangan":\n\n"Nama \'Sabai\' dipilih oleh Mak Kayo karena merupakan nama tokoh pewayangan dari tanah Jawa yang menjadi favoritnya sejak kecil."',
+                options: ['Benar', 'Salah'],
+                correct: 1,
+                explanation: 'SALAH. Nama "Sabai" terinspirasi dari Sabai Nan Aluih, tokoh perempuan tangguh dan berbudi elok dalam cerita rakyat Minangkabau (Bukik Duo).'
+            },
+            {
+                id: 43, type: 'BS', topic: 'Pemahaman Cerpen (Asesmen Kognisi)',
+                passage: 'MUNCAK',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan kutipan cerpen "Muncak Ilang dan Misteri Kehilangan":\n\n"\'Muncak Ilang\' adalah nama asli yang diberikan sejak lahir oleh Mak Kayo dan istrinya saat berada di puncak Singgalang."',
+                options: ['Benar', 'Salah'],
+                correct: 1,
+                explanation: 'SALAH. Nama aslinya adalah "Muncak Sabai", sedangkan "Muncak Ilang" adalah nama akibat pemelesetan oleh masyarakat Nagari Mancuang.'
+            },
+            {
+                id: 44, type: 'BS', topic: 'Kaidah EYD (Tanda Petik Ganda)',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan kaidah EYD Bahasa Indonesia:\n\n"Tanda petik ganda ("...") selain digunakan untuk mengapit petikan langsung dalam dialog cerpen, juga digunakan untuk mengapit judul puisi, judul lagu, dan judul artikel yang terdapat di dalam kalimat."',
+                options: ['Benar', 'Salah'],
+                correct: 0,
+                explanation: 'BENAR. Sesuai kaidah EYD, tanda petik ganda mengapit petikan langsung serta judul puisi, lagu, bab buku, atau artikel dalam kalimat.'
+            },
+            {
+                id: 45, type: 'BS', topic: 'Kaidah EYD (Tanda Hubung)',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan kaidah EYD Bahasa Indonesia:\n\n"Penulisan bentuk terikat \'se-\' yang diikuti kata berhuruf kapital seperti \'seIndonesia\' dan imbuhan pada singkatan seperti \'berSMA\' tidak memerlukan tanda hubung (-)."',
+                options: ['Benar', 'Salah'],
+                correct: 1,
+                explanation: 'SALAH. Tanda hubung wajib dipakai merangkaikan "se-" dengan kata berhuruf kapital (se-Indonesia) dan singkatan kapital dengan imbuhan (ber-SMA).'
+            },
+            {
+                id: 46, type: 'BS', topic: 'Struktur Teks Cerpen',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan materi Struktur Teks Cerpen:\n\n"Tahap penyelesaian masalah dalam cerpen disebut juga resolusi atau antiklimaks, yang di dalamnya termuat solusi akhir cerita serta pesan atau hikmah yang disampaikan secara tersirat."',
+                options: ['Benar', 'Salah'],
+                correct: 0,
+                explanation: 'BENAR. Resolusi (antiklimaks) berisi penyelesaian konflik sekaligus memuat pesan/hikmah cerita.'
+            },
+            {
+                id: 47, type: 'BS', topic: 'Unsur Fisik Puisi Modern',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan materi Unsur Fisik Puisi Modern:\n\n"Unsur fisik puisi seperti tipografi, diksi, rima, dan imaji bersifat objektif karena dapat dilihat dan diidentifikasi secara langsung oleh pembaca."',
+                options: ['Benar', 'Salah'],
+                correct: 0,
+                explanation: 'BENAR. Unsur fisik puisi tampak secara lahiriah pada teks puisi sehingga bersifat objektif.'
+            },
+            {
+                id: 48, type: 'BS', topic: 'Teks Prosedur Konservasi',
+                passage: 'TEKS7',
+                question: 'Tentukan apakah pernyataan berikut BENAR atau SALAH berdasarkan Teks 7 (Konservasi Manuskrip Kertas Daluwang):\n\n"Pembersihan debu pada permukaan manuskrip kuno harus dilakukan dengan kuas bulu halus secara melintang berlawanan arah serat kertas agar debu cepat terangkat."',
+                options: ['Benar', 'Salah'],
+                correct: 1,
+                explanation: 'SALAH. Langkah 1 Teks 7 menginstruksikan pembersihan "secara perlahan searah serat kertas" agar serat tua tidak sobek.'
+            },
+
+            // --- BAGIAN III: ESSAY / URAIAN ANALITIS (NO 49 - 55) ---
+            {
+                id: 49, type: 'ESSAY', topic: 'Analisis Teks Deskripsi (Teks Essay A)',
+                passage: 'ESSAY_A',
+                question: 'Berdasarkan Teks Essay A (Deskripsi Kompleks Makam Sunan Giri) di atas, analisis dan uraikan 3 rincian informasi peristiwa sejarah/kebudayaan tersirat yang dapat dipahami dari deskripsi kompleks makam tersebut!',
+                keywords: ['akulturasi', 'jawa', 'islam', 'candi bentar', 'abad ke-15', 'dakwah', 'walisongo', 'penghormatan', 'bukit'],
+                rubric: '1) Terjadi akulturasi arsitektur budaya Hindu-Jawa dan Islam (gerbang candi bentar bata merah & ukiran kayu Jawa-Islam).\n2) Posisi makam di puncak bukit dan anak tangga mencerminkan penghormatan tinggi masyarakat terhadap tokoh ulama/Walisongo.\n3) Tradisi ziarah yang diisi selawat dan bacaan Al-Qur\'an menunjukkan keberlanjutan syiar dakwah Islam sejak abad ke-15 hingga masa kini.'
+            },
+            {
+                id: 50, type: 'ESSAY', topic: 'Pengembangan Paragraf Konotatif',
+                question: 'Perhatikan tiga kalimat denotatif mengenai arsitektur Rumah Gadang Minangkabau berikut:\n(1) Rumah Gadang memiliki atap melengkung tajam menyerupai tanduk kerbau yang dibuat dari bahan ijuk.\n(2) Tiang-tiang kayu penopang bangunan dibuat miring dan tidak ditanam ke dalam tanah, melainkan ditumpukan di atas batu datar.\n(3) Dinding luar Rumah Gadang dipenuhi dengan ukiran bermotif tumbuhan dan geometris warna-warni.\n\nTugas: Ubah dan kembangkan ketiga kalimat denotatif di atas menjadi satu paragraf deskripsi kebudayaan yang padu (4-5 kalimat) dengan memadukan makna konotatif dan ungkapan kiasan yang estetis tanpa menghilangkan kenyataan fakta sejarahnya!',
+                keywords: ['rumah gadang', 'tanduk', 'ijuk', 'tiang', 'batu', 'ukiran', 'filosofi', 'kearifan', 'menjulang'],
+                rubric: 'Contoh jawaban ideal: "Rumah Gadang berdiri anggun sebagai mahkota arsitektur Minangkabau dengan atap ijuk melengkung tajam yang menjulang menyapa langit bagaikan tanduk kerbau lambang kemenangan. Tiang-tiang kayunya sengaja berdiri miring di atas batu sandi datar tanpa menghunjam ke bumi, memeluk kearifan leluhur dalam meredam guncangan gempa bumi. Sementara itu, dinding luarnya bernapas lewat untaian ukiran flora dan geometris warna-warni yang membisikkan falsafah alam takambang jadi guru."'
+            },
+            {
+                id: 51, type: 'ESSAY', topic: 'Unsur Intrinsik Cerpen',
+                question: 'Sebutkan dan jelaskan secara singkat 7 unsur intrinsik pembangun teks cerpen!',
+                keywords: ['tema', 'tokoh', 'penokohan', 'alur', 'latar', 'amanat', 'sudut pandang', 'gaya bahasa'],
+                rubric: '1) Tema: ide pokok/gagasan dasar cerita.\n2) Tokoh dan Penokohan: pelaku cerita dan penggambaran wataknya (analitik/dramatik).\n3) Alur (Plot): rangkaian peristiwa berdasarkan urutan waktu (maju, mundur, campuran).\n4) Latar (Setting): tempat, waktu, dan suasana terjadinya peristiwa.\n5) Amanat: pesan moral yang disampaikan pengarang.\n6) Sudut Pandang: posisi pengarang dalam cerita (orang pertama/ketiga).\n7) Gaya Bahasa: ciri khas diksi dan majas yang digunakan pengarang.'
+            },
+            {
+                id: 52, type: 'ESSAY', topic: 'Penyuntingan Urutan Teks Prosedur (Teks Essay C)',
+                passage: 'ESSAY_C',
+                question: 'Cermati draf Teks Prosedur Essay C (Pembuatan Minuman Jamu Tradisional Kunyit Asam) di atas! Draf tersebut memiliki kesalahan kritis dalam kelogisan urutan langkah-langkahnya.\n\nSusun ulang langkah-langkah prosedur di atas menjadi urutan yang runtut, logis, dan padu lengkap dengan penambahan kata penghubung (konjungsi temporal) yang tepat!',
+                keywords: ['cuci', 'kupas', 'parut', 'didihkan', 'saring', 'dingin', 'pertama', 'kemudian', 'selanjutnya', 'terakhir'],
+                rubric: 'Urutan yang benar adalah 4 - 2 - 3 - 1 - 5:\n1) Pertama, cuci bersih kunyit segar di bawah air mengalir untuk menghilangkan sisa tanah panen.\n2) Kemudian, kupas kulit kunyit segar tersebut lalu parut hingga halus.\n3) Selanjutnya, didihkan air di atas kompor, lalu masukkan parutan kunyit, asam jawa, dan gula merah secukupnya.\n4) Setelah mendidih dan tercampur rata, saringlah air rebusan kunyit asam menggunakan kain kasa bersih ke dalam botol kaca.\n5) Terakhir, biarkan minuman jamu kunyit asam dingin sebelum dikonsumsi atau disimpan di lemari es.'
+            },
+            {
+                id: 53, type: 'ESSAY', topic: 'Analisis Makna Denotatif & Konotatif',
+                question: 'Perhatikan dua kalimat berikut:\n(1) Perajin mengambil pahat besi untuk mengukir kayu jati.\n(2) Setiap ketukan pahat Mbah Joyo merupakan doa yang menancap ke akar jiwa peradaban.\n\na. Analisis perbedaan makna denotatif dan konotatif dari kata "pahat" dan "akar"!\nb. Buatlah sebuah paragraf deskriptif singkat (3-4 kalimat) yang memanfaatkan makna konotatif-estetik tentang warisan budaya Nusantara!',
+                keywords: ['denotatif', 'konotatif', 'alat', 'kiasan', 'doa', 'fondasi', 'warisan', 'budaya'],
+                rubric: 'a. Kata "pahat" pada kalimat (1) bermakna denotatif yaitu alat pertukangan dari besi untuk melubangi/mengukir kayu; pada kalimat (2) bermakna konotatif sebagai simbol ketekunan dan pengabdian seni. Kata "akar" bermakna denotatif bagian tumbuhan di dalam tanah, sedangkan pada kalimat (2) bermakna konotatif yaitu dasar/fondasi terdalam jiwa peradaban.\nb. Paragraf deskriptif estetik memuat ungkapan kiasan positif tentang pelestarian warisan budaya Nusantara.'
+            },
+            {
+                id: 54, type: 'ESSAY', topic: 'Analisis Cerpen Toleransi (Teks Essay E)',
+                passage: 'ESSAY_E',
+                question: 'Berdasarkan Teks Cerpen Essay E ("Lampion di Pesisir Tuban") di atas:\na. Analisis gagasan utama serta amanat tersirat tentang nilai kebudayaan dan toleransi sosial yang disampaikan melalui dialog Kiai Jalal dan Koh Tjin!\nb. Tunjukkan 2 bukti tekstual (kutipan kalimat) yang menggambarkan perwatakan tokoh Kiai Jalal dan Koh Tjin sebagai pribadi yang inklusif dan bijaksana!',
+                keywords: ['toleransi', 'persaudaraan', 'perbedaan', 'harmoni', 'tangan terbuka', 'lampion', 'kaligrafi'],
+                rubric: 'a. Gagasan utama & amanat: Perbedaan suku, bahasa, dan budaya bukanlah penghalang persaudaraan, melainkan kekayaan yang memperindah harmoni kehidupan sosial apabila disikapi dengan keterbukaan hati dan saling menghargai.\nb. Bukti tekstual:\n1) Kiai Jalal: "Pelabuhan ini menjadi saksi betapa Islam dan budaya Nusantara menyambut siapapun dengan tangan terbuka."\n2) Koh Tjin: "...perbedaan warna kulit dan bahasa justru membuat persaudaraan kita terasa seindah ukiran lampion dan kaligrafi yang berdampingan."'
+            },
+            {
+                id: 55, type: 'ESSAY', topic: 'Bedah Struktur Batin Puisi (Teks Essay G)',
+                passage: 'ESSAY_G',
+                question: 'Bedahlah struktur batin Puisi Essay G ("Gumam Sepertiga Malam" karya A. Mustofa Bisri) di atas dengan menganalisis komponen berikut secara analitis:\na. Tema dan Nada (Tone) Puisi.\nb. Makna kiasan dan majas yang terkandung pada frasa "kertas waktu yang menjelma debu terbang tanpa makna".\nc. Amanat filosofis-spiritual yang ingin disampaikan penyair kepada pembaca!',
+                keywords: ['ketuhanan', 'religius', 'taubat', 'khusyuk', 'metafora', 'sia-sia', 'ajal', 'batas'],
+                rubric: 'a. Tema: Ketuhanan/religiusitas (muhasabah diri dan permohonan ampunan kepada Allah). Nada: Khusyuk, rendah hati, penuh penyesalan, dan pasrah.\nb. Makna kiasan & majas: Menggunakan majas metafora ("kertas waktu" = lembaran perjalanan usia manusia; "debu terbang tanpa makna" = perkataan atau amal perbuatan yang sia-sia tanpa nilai ibadah di hadapan Tuhan).\nc. Amanat: Manusia hendaknya senantiasa mengevaluasi diri (muhasabah), menjaga ucapan serta amal perbuatan agar bernilai kebaikan, dan segera bertobat sebelum batas usia (kematian) tiba.'
+            }
+        ];
+
+        // ==================== STATE APLIKASI ====================
+        let studentData = { name: '', className: '' };
+        let currentIndex = 0;
+        let userAnswers = new Array(QUESTIONS.length).fill(null);
+        let flaggedQuestions = new Array(QUESTIONS.length).fill(false);
+        let timerSeconds = 90 * 60; // 90 Menit sesuai jadwal ASAS (08.30 - 10.00)
+        let timerInterval = null;
+        let startTimeStamp = null;
+
+        // ==================== FUNGSI MODAL KUSTOM (PENGGANTI ALERT/CONFIRM) ====================
+        function showModal(title, message, actionsHtml = null) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            const actionsContainer = document.getElementById('modalActions');
+            if (actionsHtml) {
+                actionsContainer.innerHTML = actionsHtml;
+            } else {
+                actionsContainer.innerHTML = `<button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm transition">Mengerti</button>`;
+            }
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== MULAI KUIS ====================
+        function handleStartQuiz(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('studentName').value.trim();
+            const classRadio = document.querySelector('input[name="studentClass"]:checked');
+
+            if (!nameVal || !classRadio) {
+                showModal('Data Belum Lengkap', 'Silakan isi nama lengkap dan pilih kelas (IX Rufaidah, IX Zainab, atau IX Tirmidzi) terlebih dahulu.');
+                return;
+            }
+
+            studentData.name = nameVal;
+            studentData.className = classRadio.value;
+            startTimeStamp = new Date();
+
+            document.getElementById('displayStudentName').textContent = studentData.name;
+            document.getElementById('displayStudentClass').textContent = studentData.className;
+
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            buildNavigationGrid();
+            renderQuestion(0);
+            startTimer();
+        }
+
+        // ==================== TIMER ====================
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timerSeconds--;
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                    return;
+                }
+                const mins = Math.floor(timerSeconds / 60);
+                const secs = timerSeconds % 60;
+                document.getElementById('timerDisplay').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // ==================== NAVIGASI NOMOR SOAL ====================
+        function buildNavigationGrid() {
+            const gridPG = document.getElementById('navGridPG');
+            const gridBS = document.getElementById('navGridBS');
+            const gridEssay = document.getElementById('navGridEssay');
+            gridPG.innerHTML = '';
+            gridBS.innerHTML = '';
+            gridEssay.innerHTML = '';
+
+            QUESTIONS.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `navBtn-${idx}`;
+                btn.textContent = q.id;
+                btn.onclick = () => renderQuestion(idx);
+                btn.className = 'h-9 rounded-lg font-bold text-xs border transition flex items-center justify-center';
+
+                if (q.type === 'PG') gridPG.appendChild(btn);
+                else if (q.type === 'BS') gridBS.appendChild(btn);
+                else gridEssay.appendChild(btn);
+            });
+            updateNavigationStyles();
+        }
+
+        function updateNavigationStyles() {
+            let answeredTotal = 0;
+
+            QUESTIONS.forEach((q, idx) => {
+                const btn = document.getElementById(`navBtn-${idx}`);
+                if (!btn) return;
+
+                const ans = userAnswers[idx];
+                const isAnswered = ans !== null && ans !== '';
+                if (isAnswered) answeredTotal++;
+
+                btn.className = 'h-9 rounded-lg font-bold text-xs border transition flex items-center justify-center ';
+
+                if (idx === currentIndex) {
+                    btn.className += 'ring-2 ring-slate-900 ring-offset-1 ';
+                }
+
+                if (flaggedQuestions[idx]) {
+                    btn.className += 'bg-amber-400 border-amber-500 text-slate-900';
+                } else if (isAnswered) {
+                    btn.className += 'bg-emerald-500 border-emerald-600 text-white';
+                } else {
+                    btn.className += 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200';
+                }
+            });
+
+            document.getElementById('answeredCount').textContent = answeredTotal;
+            document.getElementById('answeredCountSide').textContent = answeredTotal;
+            const pct = Math.round((answeredTotal / QUESTIONS.length) * 100);
+            document.getElementById('topProgressBar').style.width = `${pct}%`;
+        }
+
+        // ==================== RENDER SOAL ====================
+        function renderQuestion(index) {
+            currentIndex = index;
+            const q = QUESTIONS[index];
+
+            // Badge Header
+            document.getElementById('qNumberBadge').textContent = `Soal ${q.id} dari 55`;
+            document.getElementById('qTopicBadge').textContent = `Materi: ${q.topic}`;
+
+            const typeBadge = document.getElementById('qTypeBadge');
+            if (q.type === 'PG') {
+                typeBadge.textContent = 'Pilihan Ganda';
+                typeBadge.className = 'px-3 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-xs border border-blue-200';
+            } else if (q.type === 'BS') {
+                typeBadge.textContent = 'Benar / Salah';
+                typeBadge.className = 'px-3 py-1 rounded-lg bg-purple-50 text-purple-700 font-bold text-xs border border-purple-200';
+            } else {
+                typeBadge.textContent = 'Essay / Uraian';
+                typeBadge.className = 'px-3 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold text-xs border border-amber-200';
+            }
+
+            // Teks Bacaan Lengkap
+            const passageContainer = document.getElementById('passageContainer');
+            if (q.passage && PASSAGES[q.passage]) {
+                document.getElementById('passageTitle').textContent = PASSAGES[q.passage].title;
+                document.getElementById('passageBody').textContent = PASSAGES[q.passage].body;
+                passageContainer.classList.remove('hidden');
+            } else {
+                passageContainer.classList.add('hidden');
+            }
+
+            // Ilustrasi Kartun SVG
+            const illContainer = document.getElementById('illustrationContainer');
+            if (q.cartoon && CARTOONS[q.cartoon]) {
+                document.getElementById('illustrationSvg').innerHTML = CARTOONS[q.cartoon];
+                document.getElementById('illustrationCaption').textContent = q.cartoonCaption || '';
+                illContainer.classList.remove('hidden');
+            } else {
+                illContainer.classList.add('hidden');
+            }
+
+            // Pertanyaan
+            document.getElementById('questionText').textContent = q.question;
+
+            // Area Jawaban
+            const answerArea = document.getElementById('answerArea');
+            answerArea.innerHTML = '';
+
+            if (q.type === 'PG') {
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[index] === optIdx;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectAnswer(optIdx);
+                    btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+                        isSelected
+                            ? 'border-emerald-600 bg-emerald-50/80 text-emerald-950 shadow-sm'
+                            : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700'
+                    }`;
+
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl shrink-0 font-extrabold text-sm flex items-center justify-center transition ${
+                            isSelected ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'
+                        }">${letters[optIdx]}</span>
+                        <span class="text-sm sm:text-base font-medium leading-relaxed pt-1">${opt}</span>
+                    `;
+                    answerArea.appendChild(btn);
+                });
+            } else if (q.type === 'BS') {
+                const bsStyles = [
+                    { label: 'BENAR', icon: '✓', activeClass: 'border-emerald-600 bg-emerald-50 text-emerald-900', badgeActive: 'bg-emerald-600 text-white' },
+                    { label: 'SALAH', icon: '✕', activeClass: 'border-rose-600 bg-rose-50 text-rose-900', badgeActive: 'bg-rose-600 text-white' }
+                ];
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+
+                q.options.forEach((opt, optIdx) => {
+                    const isSelected = userAnswers[index] === optIdx;
+                    const st = bsStyles[optIdx];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = () => selectAnswer(optIdx);
+                    btn.className = `p-5 rounded-2xl border-2 font-extrabold text-base transition flex items-center justify-center gap-3 ${
+                        isSelected ? st.activeClass : 'border-slate-200 hover:bg-slate-50 text-slate-700'
+                    }`;
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm ${
+                            isSelected ? st.badgeActive : 'bg-slate-200 text-slate-700'
+                        }">${st.icon}</span>
+                        <span>${st.label}</span>
+                    `;
+                    grid.appendChild(btn);
+                });
+                answerArea.appendChild(grid);
+            } else if (q.type === 'ESSAY') {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'space-y-2';
+                const currentVal = userAnswers[index] || '';
+                wrapper.innerHTML = `
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tulis Jawaban Uraian Anda Secara Lengkap:</label>
+                    <textarea id="essayInput" rows="6" placeholder="Ketik analisis dan jawaban lengkap Anda di sini..."
+                        class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none text-slate-800 text-sm sm:text-base leading-relaxed transition">${currentVal}</textarea>
+                    <p class="text-xs text-slate-400">Jawaban tersimpan otomatis saat Anda mengetik.</p>
+                `;
+                answerArea.appendChild(wrapper);
+
+                const textarea = document.getElementById('essayInput');
+                textarea.addEventListener('input', (e) => {
+                    userAnswers[index] = e.target.value;
+                    updateNavigationStyles();
+                });
+            }
+
+            // Tombol Navigasi & Flag
+            document.getElementById('prevBtn').disabled = index === 0;
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === QUESTIONS.length - 1) {
+                nextBtn.innerHTML = `<span>Selesai Ujian</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
+                nextBtn.className = 'px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2';
+                nextBtn.onclick = confirmSubmitQuiz;
+            } else {
+                nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>`;
+                nextBtn.className = 'px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition flex items-center gap-2';
+                nextBtn.onclick = () => navigateQuestion(1);
+            }
+
+            document.getElementById('flagBtnText').textContent = flaggedQuestions[index] ? 'Hapus Tanda Ragu' : 'Tandai Ragu';
+            updateNavigationStyles();
+        }
+
+        function selectAnswer(optIdx) {
+            userAnswers[currentIndex] = optIdx;
+            renderQuestion(currentIndex);
+        }
+
+        function toggleFlag() {
+            flaggedQuestions[currentIndex] = !flaggedQuestions[currentIndex];
+            renderQuestion(currentIndex);
+        }
+
+        function navigateQuestion(delta) {
+            const target = currentIndex + delta;
+            if (target >= 0 && target < QUESTIONS.length) {
+                renderQuestion(target);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // ==================== KONFIRMASI & PENILAIAN AKHIR ====================
+        function confirmSubmitQuiz() {
+            const unanswered = userAnswers.filter(a => a === null || a === '').length;
+            const msg = unanswered > 0
+                ? `Masih ada ${unanswered} soal yang belum diisi. Apakah Anda yakin ingin mengakhiri TryOut dan melihat laporan nilai?`
+                : 'Semua 55 soal telah Anda jawab! Apakah Anda yakin ingin mengumpulkan jawaban sekarang?';
+
+            const actions = `
+                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">Batal, Cek Lagi</button>
+                <button onclick="closeModal(); finishQuiz();" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">Ya, Kumpulkan</button>
+            `;
+            showModal('Konfirmasi Pengumpulan Jawaban', msg, actions);
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            const endTimeStamp = new Date();
+            const durationMins = Math.max(1, Math.round((endTimeStamp - startTimeStamp) / 60000));
+
+            let pgCorrect = 0;
+            let bsCorrect = 0;
+            let essayEarnedPoints = 0; // Maksimal 7 poin (1 poin per soal essay berdasarkan kelengkapan kata kunci)
+
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            QUESTIONS.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                let statusBadge = '';
+                let userAnswerText = '';
+                let correctAnswerText = '';
+
+                if (q.type === 'PG') {
+                    const isRight = ans === q.correct;
+                    if (isRight) pgCorrect++;
+                    userAnswerText = ans !== null ? `${letters[ans]}. ${q.options[ans]}` : 'Tidak dijawab';
+                    correctAnswerText = `${letters[q.correct]}. ${q.options[q.correct]}`;
+                    statusBadge = isRight
+                        ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-xs">Benar</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold text-xs">Kurang Tepat</span>';
+                } else if (q.type === 'BS') {
+                    const isRight = ans === q.correct;
+                    if (isRight) bsCorrect++;
+                    userAnswerText = ans !== null ? q.options[ans] : 'Tidak dijawab';
+                    correctAnswerText = q.options[q.correct];
+                    statusBadge = isRight
+                        ? '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold text-xs">Benar</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold text-xs">Kurang Tepat</span>';
+                } else if (q.type === 'ESSAY') {
+                    const text = (ans || '').trim();
+                    userAnswerText = text || 'Tidak dijawab';
+                    correctAnswerText = q.rubric;
+
+                    // Penilaian otomatis berbasis kelengkapan kata kunci materi
+                    if (text.length >= 15) {
+                        const lower = text.toLowerCase();
+                        let hits = 0;
+                        q.keywords.forEach(kw => {
+                            if (lower.includes(kw.toLowerCase())) hits++;
+                        });
+                        const ratio = Math.min(1, hits / Math.max(2, Math.ceil(q.keywords.length * 0.4)));
+                        const score = Math.max(0.4, Number(ratio.toFixed(2)));
+                        essayEarnedPoints += score;
+                        statusBadge = `<span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 font-bold text-xs">Skor Uraian: ${Math.round(score * 100)}%</span>`;
+                    } else {
+                        statusBadge = '<span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold text-xs">Skor Uraian: 0%</span>';
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2 text-xs sm:text-sm break-inside-avoid';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-extrabold text-slate-800">No. ${q.id} (${q.type}) • ${q.topic}</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-slate-700 font-medium">${q.question.replace(/\n/g, '<br>')}</p>
+                    <div class="grid grid-cols-1 gap-1.5 pt-1 text-xs">
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                            <span class="font-bold text-slate-500">Jawaban Siswa:</span>
+                            <span class="text-slate-800 font-semibold whitespace-pre-line">${userAnswerText}</span>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                            <span class="font-bold text-emerald-800">Kunci / Rubrik Pembahasan:</span>
+                            <div class="text-emerald-950 mt-0.5 whitespace-pre-line">${correctAnswerText}</div>
+                            ${q.explanation ? `<div class="text-slate-600 mt-1 italic">Pembahasan: ${q.explanation}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            // Kalkulasi Nilai Akhir Skala 100 (PG 60% + BS 15% + Essay 25%)
+            const scorePG = (pgCorrect / 40) * 60;
+            const scoreBS = (bsCorrect / 8) * 15;
+            const scoreEssay = (essayEarnedPoints / 7) * 25;
+            const finalScore = Math.round(scorePG + scoreBS + scoreEssay);
+
+            let predicate = 'Perlu Bimbingan';
+            if (finalScore >= 90) predicate = 'Sangat Baik (Mumtaz)';
+            else if (finalScore >= 80) predicate = 'Baik (Jayyid Jiddan)';
+            else if (finalScore >= 70) predicate = 'Cukup (Jayyid)';
+
+            document.getElementById('finalScoreBig').textContent = finalScore;
+            document.getElementById('repName').textContent = studentData.name;
+            document.getElementById('repClass').textContent = studentData.className;
+            document.getElementById('repTime').textContent = `${durationMins} Menit`;
+            document.getElementById('repPredicate').textContent = predicate;
+
+            document.getElementById('repPgScore').textContent = `${pgCorrect}/40`;
+            document.getElementById('repBsScore').textContent = `${bsCorrect}/8`;
+            document.getElementById('repEssayScore').textContent = `${essayEarnedPoints.toFixed(1)}/7`;
+            document.getElementById('printTimestamp').textContent = `Waktu Selesai: ${endTimeStamp.toLocaleString('id-ID')}`;
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== DOWNLOAD LAPORAN PDF ====================
+        function downloadResultPDF() {
+            const btn = document.getElementById('downloadPdfBtn');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>Menyiapkan File PDF...</span>`;
+
+            const element = document.getElementById('pdfReportArea');
+            const cleanName = studentData.name.replace(/[^a-zA-Z0-9]/g, '_');
+            const cleanClass = studentData.className.replace(/\s+/g, '_');
+            const filename = `Laporan_TryOut_SAS_BIndo_${cleanName}_${cleanClass}.pdf`;
+
+            const opt = {
+                margin: [10, 10, 10, 10],
+                filename: filename,
+                image: { type: 'jpeg', quality: 0.96 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }).catch(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                window.print();
+            });
+        }
+
+        function resetQuiz() {
+            const actions = `
+                <button onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">Batal</button>
+                <button onclick="closeModal(); location.reload();" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">Ya, Ulangi dari Awal</button>
+            `;
+            showModal('Ulangi TryOut?', 'Semua jawaban saat ini akan dihapus dan Anda akan kembali ke halaman pengisian nama dan kelas.', actions);
+        }
+    </script>
+</body>
+</html>
